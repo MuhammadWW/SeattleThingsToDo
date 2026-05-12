@@ -1,0 +1,2989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seattle Summer 2026 — Hamza's Adventure Guide</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap');
+
+  :root {
+    --forest: #1a2e1f;
+    --moss: #2d4a35;
+    --sage: #4a7c59;
+    --fern: #6ba17a;
+    --mist: #a8c5b0;
+    --cream: #f5f0e8;
+    --sand: #e8dfc8;
+    --warm: #c4a882;
+    --rust: #8b4513;
+    --water: #2a5298;
+    --sky: #4a90d9;
+    --snow: #e8f4f8;
+    --gold: #d4a017;
+    --sunset: #c4622d;
+    --midnight: #0d1a12;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--midnight);
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    line-height: 1.7;
+    font-size: 15px;
+  }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 40px;
+    overflow: hidden;
+    background: var(--forest);
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse at 20% 80%, rgba(74,124,89,0.3) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 20%, rgba(42,82,152,0.2) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 50%, rgba(13,26,18,0.8) 0%, transparent 70%);
+  }
+
+  .hero-mountains {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 40%;
+    background: linear-gradient(to top, var(--midnight) 0%, transparent 100%);
+  }
+
+  /* SVG mountain silhouette */
+  .mountain-svg {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    opacity: 0.4;
+  }
+
+  .hero-eyebrow {
+    position: relative;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--fern);
+    margin-bottom: 24px;
+  }
+
+  .hero h1 {
+    position: relative;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 8vw, 110px);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -2px;
+    color: var(--cream);
+    margin-bottom: 12px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--fern);
+  }
+
+  .hero-sub {
+    position: relative;
+    font-size: 14px;
+    color: var(--mist);
+    letter-spacing: 1px;
+    margin-bottom: 48px;
+  }
+
+  .hero-stats {
+    position: relative;
+    display: flex;
+    gap: 40px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--fern);
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--mist);
+  }
+
+  /* NAV */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(13,26,18,0.95);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(74,124,89,0.3);
+    padding: 0 40px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .nav::-webkit-scrollbar { display: none; }
+
+  .nav a {
+    color: var(--mist);
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 18px 16px;
+    white-space: nowrap;
+    transition: color 0.2s;
+    font-weight: 500;
+    border-bottom: 2px solid transparent;
+  }
+
+  .nav a:hover {
+    color: var(--fern);
+    border-bottom-color: var(--fern);
+  }
+
+  /* SECTIONS */
+  .section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 80px 40px;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(74,124,89,0.3);
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 900;
+    line-height: 1.05;
+    margin-bottom: 48px;
+    color: var(--cream);
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: var(--fern);
+  }
+
+  /* STRATEGY GRID */
+  .strategy-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2px;
+    background: rgba(74,124,89,0.2);
+    border: 1px solid rgba(74,124,89,0.2);
+  }
+
+  .strategy-card {
+    background: var(--midnight);
+    padding: 32px;
+    border: 1px solid rgba(74,124,89,0.1);
+  }
+
+  .strategy-icon {
+    font-size: 28px;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .strategy-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 12px;
+  }
+
+  .strategy-card p {
+    color: var(--mist);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* PLACE CARDS */
+  .places-grid {
+    display: grid;
+    gap: 1px;
+    background: rgba(74,124,89,0.15);
+  }
+
+  .places-grid.two-col {
+    grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+  }
+
+  .place-card {
+    background: var(--midnight);
+    padding: 0;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .place-card-inner {
+    padding: 36px;
+  }
+
+  .place-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 20px;
+  }
+
+  .place-number {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--sage);
+    letter-spacing: 1px;
+    flex-shrink: 0;
+    padding-top: 4px;
+  }
+
+  .place-title-block h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--cream);
+    line-height: 1.1;
+    margin-bottom: 6px;
+  }
+
+  .place-title-block .location-line {
+    font-size: 12px;
+    color: var(--mist);
+    letter-spacing: 1px;
+  }
+
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 20px;
+  }
+
+  .badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 2px;
+    font-weight: 500;
+  }
+
+  .badge-priority { background: rgba(212,160,23,0.15); color: var(--gold); border: 1px solid rgba(212,160,23,0.3); }
+  .badge-hike { background: rgba(74,124,89,0.2); color: var(--fern); border: 1px solid rgba(74,124,89,0.4); }
+  .badge-water { background: rgba(42,82,152,0.2); color: var(--sky); border: 1px solid rgba(42,82,152,0.4); }
+  .badge-adventure { background: rgba(196,98,45,0.2); color: var(--sunset); border: 1px solid rgba(196,98,45,0.4); }
+  .badge-food { background: rgba(139,69,19,0.2); color: var(--warm); border: 1px solid rgba(139,69,19,0.4); }
+  .badge-culture { background: rgba(168,197,176,0.1); color: var(--mist); border: 1px solid rgba(168,197,176,0.3); }
+  .badge-car { background: rgba(45,74,53,0.4); color: var(--sage); border: 1px solid rgba(45,74,53,0.6); }
+  .badge-transit { background: rgba(13,26,18,0.8); color: var(--mist); border: 1px solid rgba(168,197,176,0.2); }
+
+  .place-description {
+    color: var(--sand);
+    font-size: 14.5px;
+    line-height: 1.75;
+    margin-bottom: 24px;
+  }
+
+  .place-details {
+    border-top: 1px solid rgba(74,124,89,0.15);
+    padding-top: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 14px;
+  }
+
+  .detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .detail-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--sage);
+  }
+
+  .detail-value {
+    font-size: 13px;
+    color: var(--cream);
+  }
+
+  .place-tips {
+    margin-top: 20px;
+    background: rgba(74,124,89,0.08);
+    border-left: 3px solid var(--sage);
+    padding: 16px 20px;
+  }
+
+  .place-tips-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--fern);
+    margin-bottom: 8px;
+  }
+
+  .place-tips ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .place-tips li {
+    font-size: 13px;
+    color: var(--mist);
+    padding-left: 14px;
+    position: relative;
+  }
+
+  .place-tips li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--sage);
+  }
+
+  .place-pairings {
+    margin-top: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .pairings-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-right: 4px;
+  }
+
+  .pairing-chip {
+    font-size: 11px;
+    color: var(--mist);
+    background: rgba(168,197,176,0.08);
+    border: 1px solid rgba(168,197,176,0.15);
+    padding: 3px 10px;
+    border-radius: 2px;
+  }
+
+  /* DIVIDER */
+  .category-divider {
+    background: var(--forest);
+    padding: 60px 40px;
+    text-align: center;
+    border-top: 1px solid rgba(74,124,89,0.2);
+    border-bottom: 1px solid rgba(74,124,89,0.2);
+  }
+
+  .category-divider h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(24px, 4vw, 42px);
+    font-style: italic;
+    color: var(--mist);
+  }
+
+  .category-divider h2 strong {
+    font-style: normal;
+    color: var(--fern);
+  }
+
+  /* WEEKEND CLUSTERS */
+  .weekend-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2px;
+    background: rgba(74,124,89,0.15);
+  }
+
+  .weekend-card {
+    background: var(--midnight);
+    padding: 32px;
+  }
+
+  .weekend-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 8px;
+  }
+
+  .weekend-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 4px;
+    line-height: 1.2;
+  }
+
+  .weekend-when {
+    font-size: 12px;
+    color: var(--mist);
+    margin-bottom: 20px;
+    font-style: italic;
+  }
+
+  .weekend-days {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .weekend-day {
+    display: flex;
+    gap: 12px;
+    font-size: 13px;
+  }
+
+  .weekend-day-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--gold);
+    flex-shrink: 0;
+    padding-top: 2px;
+    width: 32px;
+  }
+
+  .weekend-day-content {
+    color: var(--sand);
+    line-height: 1.5;
+  }
+
+  /* MONTH STRATEGY */
+  .month-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: rgba(74,124,89,0.15);
+  }
+
+  .month-card {
+    background: var(--midnight);
+    padding: 36px;
+  }
+
+  .month-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 900;
+    color: var(--forest);
+    line-height: 1;
+    margin-bottom: 4px;
+    -webkit-text-stroke: 1px var(--sage);
+  }
+
+  .month-theme {
+    font-size: 13px;
+    color: var(--fern);
+    font-style: italic;
+    margin-bottom: 20px;
+    font-family: 'Playfair Display', serif;
+  }
+
+  .month-picks {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .month-picks li {
+    font-size: 13px;
+    color: var(--mist);
+    padding-left: 14px;
+    position: relative;
+  }
+
+  .month-picks li::before {
+    content: '◆';
+    position: absolute;
+    left: 0;
+    font-size: 6px;
+    color: var(--sage);
+    top: 5px;
+  }
+
+  /* PHOTO LIST */
+  .photo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 2px;
+    background: rgba(74,124,89,0.15);
+  }
+
+  .photo-item {
+    background: var(--midnight);
+    padding: 24px;
+  }
+
+  .photo-emoji {
+    font-size: 24px;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .photo-item h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 6px;
+  }
+
+  .photo-item p {
+    font-size: 12px;
+    color: var(--mist);
+    line-height: 1.5;
+  }
+
+  /* PRACTICAL */
+  .practical-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2px;
+    background: rgba(74,124,89,0.15);
+  }
+
+  .practical-card {
+    background: var(--midnight);
+    padding: 32px;
+  }
+
+  .practical-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(74,124,89,0.2);
+  }
+
+  .practical-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .practical-list li {
+    font-size: 13px;
+    color: var(--mist);
+    padding-left: 16px;
+    position: relative;
+  }
+
+  .practical-list li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--fern);
+    font-size: 11px;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--forest);
+    border-top: 1px solid rgba(74,124,89,0.3);
+    padding: 48px 40px;
+    text-align: center;
+  }
+
+  footer p {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-style: italic;
+    color: var(--mist);
+  }
+
+  footer .small {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--sage);
+    margin-top: 12px;
+    font-style: normal;
+  }
+
+  /* WARNING BADGE */
+  .warning {
+    background: rgba(196,98,45,0.1);
+    border: 1px solid rgba(196,98,45,0.3);
+    border-left: 3px solid var(--sunset);
+    padding: 12px 16px;
+    margin-top: 16px;
+    border-radius: 0;
+  }
+
+  .warning p {
+    font-size: 12px;
+    color: #e8a080;
+  }
+
+  .warning strong {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--sunset);
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  /* MEGA TRIP CARD */
+  .mega-card {
+    background: var(--forest);
+    border: 1px solid rgba(74,124,89,0.3);
+    padding: 48px;
+    margin-top: 2px;
+  }
+
+  .mega-card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--cream);
+    margin-bottom: 8px;
+  }
+
+  .mega-card-sub {
+    color: var(--mist);
+    font-size: 14px;
+    margin-bottom: 32px;
+    font-style: italic;
+  }
+
+  .mega-stops {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 2px;
+    background: rgba(0,0,0,0.3);
+    margin-bottom: 24px;
+  }
+
+  .mega-stop {
+    background: var(--midnight);
+    padding: 20px;
+  }
+
+  .mega-stop h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 6px;
+  }
+
+  .mega-stop p {
+    font-size: 12px;
+    color: var(--mist);
+    line-height: 1.5;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .section { padding: 60px 24px; }
+    .nav { padding: 0 16px; }
+    .hero { padding: 40px 24px; }
+    .places-grid.two-col { grid-template-columns: 1fr; }
+    .month-grid { grid-template-columns: 1fr; }
+    .place-card-inner { padding: 24px; }
+    .mega-card { padding: 28px; }
+    .hero-stats { gap: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <svg class="mountain-svg" viewBox="0 0 1440 300" preserveAspectRatio="none">
+    <polygon points="0,300 0,200 180,80 320,180 480,60 640,160 720,30 820,150 960,70 1100,190 1280,50 1440,170 1440,300" fill="rgba(26,46,31,0.8)"/>
+    <polygon points="0,300 0,240 120,170 240,220 380,130 520,200 660,110 780,190 900,140 1020,210 1160,120 1300,200 1440,150 1440,300" fill="rgba(13,26,18,0.9)"/>
+  </svg>
+  <p class="hero-eyebrow">Microsoft SDE Intern · May 10 – July 31, 2026 · Seattle, WA</p>
+  <h1>Pacific <em>Northwest</em><br>Summer Guide</h1>
+  <p class="hero-sub">Every hike, waterfall, city adventure, and adrenaline moment — organized.</p>
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-num">83</span><span class="stat-label">days total</span></div>
+    <div class="stat"><span class="stat-num">~48</span><span class="stat-label">free days (Thu–Sun)</span></div>
+    <div class="stat"><span class="stat-num">40+</span><span class="stat-label">places mapped</span></div>
+    <div class="stat"><span class="stat-num">6</span><span class="stat-label">categories</span></div>
+  </div>
+</section>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="#strategy">Strategy</a>
+  <a href="#hikes">Hikes</a>
+  <a href="#waterfalls">Waterfalls</a>
+  <a href="#national-parks">National Parks</a>
+  <a href="#road-trips">Road Trips</a>
+  <a href="#water-sports">Water Sports</a>
+  <a href="#adventure">Adventure</a>
+  <a href="#seattle">Seattle City</a>
+  <a href="#food">Food</a>
+  <a href="#banff">Banff</a>
+  <a href="#weekends">Weekend Clusters</a>
+  <a href="#monthly">Monthly Plan</a>
+  <a href="#photos">Photo Guide</a>
+  <a href="#practical">Practical</a>
+</nav>
+
+
+<!-- STRATEGY -->
+<section class="section" id="strategy">
+  <p class="section-label">Before You Go</p>
+  <h2 class="section-title">How to <em>Actually</em> Use This</h2>
+  <div class="strategy-grid">
+    <div class="strategy-card">
+      <span class="strategy-icon">🗓️</span>
+      <h3>Your Schedule</h3>
+      <p>Mon–Wed you're at Microsoft 9–5. That leaves Thursday through Sunday wide open. Thursday evenings are perfect for quick hikes after work — think Franklin Falls, Rattlesnake Ledge at sunset. Saturday is your biggest adventure day. Sunday is recovery, city, or beach.</p>
+    </div>
+    <div class="strategy-card">
+      <span class="strategy-icon">🚗</span>
+      <h3>Car vs. Transit</h3>
+      <p>Rent a car for any mountain, rainforest, or coastal trip. Turo is often cheaper than traditional rentals for weekend use. Keep public transit (Link Light Rail, buses) for all Seattle city days — parking is genuinely awful downtown. Many trailheads also have no transit access at all.</p>
+    </div>
+    <div class="strategy-card">
+      <span class="strategy-icon">🌤️</span>
+      <h3>Weather Reality</h3>
+      <p>May is still cold at elevation — expect snow above 4,000 ft. June is the sweet spot: trails open up, wildflowers hit, fewer crowds than July. July is peak summer — warm, dry, and when alpine hikes are most accessible. Always check trail conditions 24–48 hrs before going.</p>
+    </div>
+    <div class="strategy-card">
+      <span class="strategy-icon">📸</span>
+      <h3>Photo Priority</h3>
+      <p>Golden hour in the PNW hits around 8:30–9:15 PM in June and July. That makes sunset ridge hikes possible on a Thursday after work. Colchuck, Artist Point, and Kerry Park are your three best Instagram backdrops. Moraine Lake (Banff) beats everything else entirely.</p>
+    </div>
+    <div class="strategy-card">
+      <span class="strategy-icon">🏔️</span>
+      <h3>Priority Order</h3>
+      <p>Must Do: Rainier, Olympic Peninsula, Colchuck, Skydiving, Multnomah. Great Add: North Cascades, Banff, Leavenworth overnight, Hoh Rainforest. Flex: any neighborhood walk, any city day. Don't skip the Must Dos for spontaneous stuff.</p>
+    </div>
+    <div class="strategy-card">
+      <span class="strategy-icon">💸</span>
+      <h3>Passes & Permits</h3>
+      <p>Buy America the Beautiful Pass ($80) immediately — covers Rainier, Olympic, all National Forests. Multnomah Falls requires a timed entry permit (May–Sep, $2). Colchuck needs a Northwest Forest Pass OR the America the Beautiful Pass. Moraine Lake at Banff requires advance shuttle reservation.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- HIKES -->
+<div class="category-divider">
+  <h2><strong>Hikes & Trails</strong> — from easy ledges to brutal alpine climbs</h2>
+</div>
+
+<section class="section" id="hikes">
+  <p class="section-label">Category 01</p>
+  <h2 class="section-title">The <em>Hikes</em></h2>
+
+  <div class="places-grid two-col">
+
+    <!-- RATTLESNAKE LEDGE -->
+    <div class="place-card">
+      <div class="place-card-inner">
+        <div class="place-header">
+          <span class="place-number">H-01</span>
+          <div class="place-title-block">
+            <h3>Rattlesnake Ledge</h3>
+            <span class="location-line">North Bend, WA · 30 min from Seattle</span>
+          </div>
+        </div>
+        <div class="badges">
+          <span class="badge badge-priority">Must Do</span>
+          <span class="badge badge-hike">Hike</span>
+          <span class="badge badge-car">Car</span>
+        </div>
+        <p class="place-description">
+          This is the "gateway drug" of Seattle hiking — and there's a reason everyone does it first. The ledge opens up into a wide exposed rock outcrop with panoramic views of Rattlesnake Lake below and ridge lines in every direction. It's short enough to do on a Thursday evening after work and dramatic enough that it still feels like a genuine adventure. The trail itself is busy on weekends but manageable on weekday evenings. Views are best late afternoon when the light hits the ridges.
+        </p>
+        <div class="place-details">
+          <div class="detail-item"><span class="detail-label">Distance</span><span class="detail-value">4 miles RT</span></div>
+          <div class="detail-item"><span class="detail-label">Elevation</span><span class="detail-value">1,100 ft gain</span></div>
+          <div class="detail-item"><span class="detail-label">Difficulty</span><span class="detail-value">Easy–Moderate</span></div>
+          <div class="detail-item"><span class="detail-label">Best Time</span><span class="detail-value">Year-round, Thu PM</span></div>
+          <div class="detail-item"><span class="detail-label">Pass Needed</span><span class="detail-value">Discover Pass</span></div>
+          <div class="detail-item"><span class="detail-label">Drive</span><span class="detail-value">~30 min E on I-90</span></div>
+        </div>
+        <div class="place-tips">
+          <p class="place-tips-label">Tips</p>
+          <ul>
+            <li>Go Thursday evening for near-empty trails</li>
+            <li>Parking lot fills by 8 AM on weekends</li>
+            <li>The upper ledge has multiple rock outcrops — explore past the main one</li>
+            <li>Pair with a post-hike stop at North Bend's cafes</li>
+          </ul>
+        </div>
+        <div class="place-pairings">
+          <span class="pairings-label">Pair with</span>
+          <span class="pairing-chip">Twin Falls</span>
+          <span class="pairing-chip">Snoqualmie Falls</span>
+          <span class="pairing-chip">North Bend Premium Outlets</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- MOUNT SI -->
+    <div class="place-card">
+      <div class="place-card-inner">
+        <div class="place-header">
+          <span class="place-number">H-02</span>
+          <div class="place-title-block">
+            <h3>Mount Si</h3>
+            <span class="location-line">North Bend, WA · 35 min from Seattle</span>
+          </div>
+        </div>
+        <div class="badges">
+          <span class="badge badge-priority">Must Do</span>
+          <span class="badge badge-hike">Hike</span>
+          <span class="badge badge-car">Car</span>
+        </div>
+        <p class="place-description">
+          Mount Si is the rite of passage for Seattle hikers. It's a long, relentless grind through dense forest with minimal views until the summit — then suddenly everything opens up. The Haystack (the rocky pinnacle at the true summit) is a technical scramble that not everyone attempts, but the main summit views across the Snoqualmie Valley are worth every uphill step. Plan to be tired. This is the hike people train for other hikes with.
+        </p>
+        <div class="place-details">
+          <div class="detail-item"><span class="detail-label">Distance</span><span class="detail-value">8 miles RT</span></div>
+          <div class="detail-item"><span class="detail-label">Elevation</span><span class="detail-value">3,150 ft gain</span></div>
+          <div class="detail-item"><span class="detail-label">Difficulty</span><span class="detail-value">Hard</span></div>
+          <div class="detail-item"><span class="detail-label">Best Time</span><span class="detail-value">May–Oct, early start</span></div>
+          <div class="detail-item"><span class="detail-label">Pass Needed</span><span class="detail-value">Discover Pass</span></div>
+          <div class="detail-item"><span class="detail-label">Time</span><span class="detail-value">4–6 hrs total</span></div>
+        </div>
+        <div class="place-tips">
+          <p class="place-tips-label">Tips</p>
+          <ul>
+            <li>Start by 7 AM on weekends to get parking</li>
+            <li>Bring trekking poles — the descent is brutal on knees</li>
+            <li>Haystack scramble is optional and exposed — only go if comfortable</li>
+            <li>Bring 2L water minimum and a real lunch</li>
+          </ul>
+        </div>
+        <div class="place-pairings">
+          <span class="pairings-label">Pair with</span>
+          <span class="pairing-chip">Rattlesnake Ledge</span>
+          <span class="pairing-chip">North Bend</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- POO POO POINT -->
+    <div class="place-card">
+      <div class="place-card-inner">
+        <div class="place-header">
+          <span class="place-number">H-03</span>
+          <div class="place-title-block">
+            <h3>Poo Poo Point — Tiger Mountain</h3>
+            <span class="location-line">Issaquah, WA · 35 min from Seattle</span>
+          </div>
+        </div>
+        <div class="badges">
+          <span class="badge badge-priority">Must Do</span>
+          <span class="badge badge-hike">Hike</span>
+          <span class="badge badge-car">Car</span>
+        </div>
+        <p class="place-description">
+          The name is ridiculous but the experience is incredible. Poo Poo Point is a paragliding launch site at the top of Tiger Mountain — on most clear weekends you'll watch paragliders and hang gliders launching directly overhead. The hike itself is a solid climb through fern-covered Pacific Northwest forest. The meadow at the top is wide, grassy, and feels more open than most ridgeline hikes. This is also a great Thursday evening option because the 4–6 PM light on the meadow is perfect.
+        </p>
+        <div class="place-details">
+          <div class="detail-item"><span class="detail-label">Distance</span><span class="detail-value">7.5 miles RT</span></div>
+          <div class="detail-item"><span class="detail-label">Elevation</span><span class="detail-value">1,640 ft gain</span></div>
+          <div class="detail-item"><span class="detail-label">Difficulty</span><span class="detail-value">Moderate</span></div>
+          <div class="detail-item"><span class="detail-label">Best Time</span><span class="detail-value">Year-round, Thu PM</span></div>
+          <div class="detail-item"><span class="detail-label">Extra</span><span class="detail-value">Watch paragliders launch</span></div>
+          <div class="detail-item"><span class="detail-label">Drive</span><span class="detail-value">~35 min via I-90</span></div>
+        </div>
+        <div class="place-tips">
+          <p class="place-tips-label">Tips</p>
+          <ul>
+            <li>The Chirico Trail is steeper but shorter; West Tiger is longer and more gradual</li>
+            <li>Paragliders launch best on clear weekend mornings — amazing to watch</li>
+            <li>Views of Mount Rainier on clear days from the meadow</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAILBOX PEAK -->
+    <div class="place-card">
+      <div class="place-card-inner">
+        <div class="place-header">
+          <span class="place-number">H-04</span>
+          <div class="place-title-block">
+            <h3>Mailbox Peak</h3>
+            <span class="location-line">North Bend, WA · 40 min from Seattle</span>
+          </div>
+        </div>
+        <div class="badges">
+          <span class="badge badge-priority">Great Add</span>
+          <span class="badge badge-hike">Hike</span>
+          <span class="badge badge-car">Car</span>
+        </div>
+        <p class="place-description">
+          Mailbox Peak is Seattle's "I need to suffer" hike. The old trail is an extremely steep, relentless grind — 2,800 ft of gain in just over 2 miles. The new trail adds distance but is more humane. At the summit there's a literal mailbox where people leave trinkets and notes. The summit views of the Snoqualmie Valley, Middle Fork, and surrounding ranges are spectacular. This is the hike that will make Mount Si feel easy by comparison.
+        </p>
+        <div class="place-details">
+          <div class="detail-item"><span class="detail-label">Distance</span><span class="detail-value">5.4 mi (old) or 9.6 mi (new) RT</span></div>
+          <div class="detail-item"><span class="detail-label">Elevation</span><span class="detail-value">2,800 ft gain</span></div>
+          <div class="detail-item"><span class="detail-label">Difficulty</span><span class="detail-value">Very Hard</span></div>
+          <div class="detail-item"><span class="detail-label">Best Month</span><span class="detail-value">June–Oct</span></div>
+          <div class="detail-item"><span class="detail-label">Pass</span><span class="detail-value">America the Beautiful</span></div>
+        </div>
+        <div class="place-tips">
+          <p class="place-tips-label">Tips</p>
+          <ul>
+            <li>New trail is recommended unless you enjoy suffering on loose dirt</li>
+            <li>Can have snow into late June — check conditions</li>
+            <li>Bring trekking poles — seriously</li>
+            <li>Summit mailbox is iconic — add something to it</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- COLCHUCK LAKE -->
+    <div class="place-card">
+      <div class="place-card-inner">
+        <div class="place-header">
+          <span class="place-number">H-05</span>
+          <div class="place-title-block">
+            <h3>Colchuck Lake</h3>
+            <span class="location-line">Near Leavenworth, WA · 2.5–3 hrs from Seattle</span>
+          </div>
+        </div>
+        <div class="badges">
+          <span class="badge badge-priority">Must Do</span>
+          <span class="badge badge-hike">Hike</span>
+          <span class="badge badge-car">Car</span>
+        </div>
+        <p class="place-description">
+          Colchuck is one of the most famous alpine lake hikes in Washington and it genuinely looks as insane in real life as it does online. The water is an unreal turquoise-blue from glacial sediment, sitting directly beneath the massive granite faces of Dragontail and Colchuck Peak. The first half is pleasant forested switchbacks. The final section becomes steep and boulder-strewn. When you arrive at the lake, the scenery changes completely — you're suddenly in a full alpine environment. The lake is freezing even in August but people still jump in. This is the photo that will define your Washington summer.
+        </p>
+        <div class="place-details">
+          <div class="detail-item"><span class="detail-label">Distance</span><span class="detail-value">8–9 miles RT</span></div>
+          <div class="detail-item"><span class="detail-label">Elevation</span><span class="detail-value">2,200 ft gain</span></div>
+          <div class="detail-item"><span class="detail-label">Difficulty</span><span class="detail-value">Moderate–Hard</span></div>
+          <div class="detail-item"><span class="detail-label">Best Month</span><span class="detail-value">Late June–Oct</span></div>
+          <div class="detail-item"><span class="detail-label">Pass</span><span class="detail-value">NW Forest Pass / ATB</span></div>
+          <div class="detail-item"><span class="detail-label">Drive</span><span class="detail-value">2.5–3 hrs from Seattle</span></div>
+        </div>
+        <div class="place-tips">
+          <p class="place-tips-label">Tips</p>
+          <ul>
+            <li>Drive by 4–5 AM on weekends — parking fills before sunrise</li>
+            <li>Weekdays are significantly better: fewer people, same lake</li>
+            <li>Cell service drops completely near the trailhead</li>
+            <li>Snow on trail possible through late June — check WTA conditions</li>
+            <li>Pair with Leavenworth town and dinner on the way back</li>
+          </ul>
+        </div>
+        <div class="place-pairings">
+          <span class="pairings-label">Pair with</span>
+          <span class="pairing-chip">Leavenworth town</span>
+          <span class="pairing-chip">Icicle Brewing</span>
+          <span class="pairing-chip">Leavenworth river tubing</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- GOAT LAKE -->
+    <div class="place-card">
+      <div class="place-card-inner">
+        <div class="place-header">
+          <span class="place-number">H-06</span>
+          <div class="place-title-block">
+            <h3>Goat Lake</h3>
+            <span class="location-line">Mountain Loop Highway · 1.5 hrs from Seattle</span>
+          </div>
+        </div>
+        <div class="badges">
+          <span class="badge badge-priority">Great Add</span>
+          <span class="badge badge-hike">Hike</span>
+          <span class="badge badge-car">Car</span>
+        </div>
+        <p class="place-description">
+          Goat Lake sits in a quiet cirque basin surrounded by forested walls and snowfields that often persist into summer. It's less crowded than many comparable lakes, which makes it feel more like a genuine discovery. The trail follows the Elliott Creek through old-growth forest before climbing to the lake basin. The lake itself is still and reflective with the surrounding ridgeline creating that classic alpine bowl feeling.
+        </p>
+        <div class="place-details">
+          <div class="detail-item"><span class="detail-label">Distance</span><span class="detail-value">10.2 miles RT</span></div>
+          <div class="detail-item"><span class="detail-label">Elevation</span><span class="detail-value">1,300 ft gain</span></div>
+          <div class="detail-item"><span class="detail-label">Difficulty</span><span class="detail-value">Moderate</span></div>
+          <div class="detail-item"><span class="detail-label">Best Month</span><span class="detail-value">July–Oct</span></div>
+          <div class="detail-item"><span class="detail-label">Pass</span><span class="detail-value">NW Forest Pass</span></div>
+        </div>
+        <div class="place-tips">
+          <p class="place-tips-label">Tips</p>
+          <ul>
+            <li>Lower trail is flat and pleasant — don't rush the first 3 miles</li>
+            <li>Upper basin often has small waterfall flowing into the lake</li>
+            <li>Good photography spot for lake reflections in the morning</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ARTIST POINT + PICTURE LAKE -->
+    <div class="place-card">
+      <div class="place-card-inner">
+        <div class="place-header">
+          <span class="place-number">H-07</span>
+          <div class="place-title-block">
+            <h3>Artist Point + Picture Lake</h3>
+            <span class="location-line">Mount Baker area · 2.5 hrs from Seattle</span>
+          </div>
+        </div>
+        <div class="badges">
+          <span class="badge badge-priority">Must Do</span>
+          <span class="badge badge-hike">Hike</span>
+          <span class="badge badge-car">Car</span>
+        </div>
+        <p class="place-description">
+          Artist Point is one of the most dramatic and accessible alpine viewpoints in Washington. Mount Baker and Mount Shuksan tower on either side, often still snow-capped in July. Picture Lake (a short detour en route) gives you the iconic Shuksan reflection shot that every PNW photographer chases. The road to Artist Point doesn't open until mid-July, which makes this a perfect late-summer day trip. Drive up, spend a couple hours hiking the short trails, photograph everything, and leave satisfied. This is one of those places that immediately makes sense when you arrive — the scale is just enormous.
+        </p>
+        <div class="place-details">
+          <div class="detail-item"><span class="detail-label">Road Opens</span><span class="detail-value">Mid-July typically</span></div>
+          <div class="detail-item"><span class="detail-label">Difficulty</span><span class="detail-value">Easy (short trails)</span></div>
+          <div class="detail-item"><span class="detail-label">Drive</span><span class="detail-value">~2.5 hrs from Seattle</span></div>
+          <div class="detail-item"><span class="detail-label">Best Time</span><span class="detail-value">Late July morning</span></div>
+          <div class="detail-item"><span class="detail-label">Pass</span><span class="detail-value">America the Beautiful</span></div>
+        </div>
+        <div class="place-tips">
+          <p class="place-tips-label">Tips</p>
+          <ul>
+            <li>Check SR-542 road opening dates in July before planning</li>
+            <li>Stop at Picture Lake first — Shuksan reflection is peak morning light</li>
+            <li>Bring layers — it's cold at elevation even in summer</li>
+            <li>Parking fills midday on weekends in July</li>
+          </ul>
+        </div>
+        <div class="place-pairings">
+          <span class="pairings-label">Pair with</span>
+          <span class="pairing-chip">Bellingham lunch</span>
+          <span class="pairing-chip">Chuckanut Drive</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- DIRTY HARRY'S BALCONY -->
+    <div class="place-card">
+      <div class="place-card-inner">
+        <div class="place-header">
+          <span class="place-number">H-08</span>
+          <div class="place-title-block">
+            <h3>Dirty Harry's Balcony</h3>
+            <span class="location-line">North Bend, WA · 40 min from Seattle</span>
+          </div>
+        </div>
+        <div class="badges">
+          <span class="badge badge-priority">Great Add</span>
+          <span class="badge badge-hike">Hike</span>
+          <span class="badge badge-car">Car</span>
+        </div>
+        <p class="place-description">
+          Named after the landowner who tried to block trail access for years, Dirty Harry's Balcony is a steep scramble rewarded with an exposed rock ledge high above the Snoqualmie Valley. The views include Mount Si, the valley floor below, and distant peaks. The trail gains elevation quickly through overgrown logging roads before opening up at the balcony overlook. It's a quieter alternative to Rattlesnake Ledge with more satisfying scramble energy.
+        </p>
+        <div class="place-details">
+          <div class="detail-item"><span class="detail-label">Distance</span><span class="detail-value">5.5 miles RT</span></div>
+          <div class="detail-item"><span class="detail-label">Elevation</span><span class="detail-value">2,200 ft gain</span></div>
+          <div class="detail-item"><span class="detail-label">Difficulty</span><span class="detail-value">Moderate–Hard</span></div>
+          <div class="detail-item"><span class="detail-label">Best Time</span><span class="detail-value">May–Nov</span></div>
+        </div>
+        <div class="place-tips">
+          <p class="place-tips-label">Tips</p>
+          <ul>
+            <li>Trail starts on an old logging road — keep following it upward</li>
+            <li>Much less crowded than Rattlesnake</li>
+            <li>The balcony itself is narrow — good for groups of 2–4</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- HEYBROOK LOOKOUT -->
+    <div class="place-card">
+      <div class="place-card-inner">
+        <div class="place-header">
+          <span class="place-number">H-09</span>
+          <div class="place-title-block">
+            <h3>Heybrook Lookout</h3>
+            <span class="location-line">Index, WA · 1 hr from Seattle</span>
+          </div>
+        </div>
+        <div class="badges">
+          <span class="badge badge-priority">Flex</span>
+          <span class="badge badge-hike">Hike</span>
+          <span class="badge badge-car">Car</span>
+        </div>
+        <p class="place-description">
+          Short, steep, and hugely rewarding. Heybrook Lookout is a historic fire lookout tower at the top of a dense forest trail. The hike itself is only about 2 miles round trip but gains 850 feet quickly. At the top, the lookout tower has observation decks and interior views (often open in summer) with sweeping views of the Index Town Walls granite cliffs, Mount Index, and the surrounding valleys. This is a perfect Thursday evening after-work hike — you can leave at 5:30 and be at the summit with time for golden hour.
+        </p>
+        <div class="place-details">
+          <div class="detail-item"><span class="detail-label">Distance</span><span class="detail-value">2 miles RT</span></div>
+          <div class="detail-item"><span class="detail-label">Elevation</span><span class="detail-value">850 ft gain</span></div>
+          <div class="detail-item"><span class="detail-label">Difficulty</span><span class="detail-value">Easy–Moderate</span></div>
+          <div class="detail-item"><span class="detail-label">Best Time</span><span class="detail-value">Thu evening, any season</span></div>
+        </div>
+        <div class="place-tips">
+          <p class="place-tips-label">Tips</p>
+          <ul>
+            <li>Tower sometimes open for interior viewing — check before going</li>
+            <li>The cliff walls of Index Town Walls visible from the lookout are dramatic</li>
+            <li>Pair with the tiny town of Index for post-hike river exploration</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- MOUNT STORM KING -->
+    <div class="place-card">
+      <div class="place-card-inner">
+        <div class="place-header">
+          <span class="place-number">H-10</span>
+          <div class="place-title-block">
+            <h3>Mount Storm King</h3>
+            <span class="location-line">Olympic National Park · 4–5 hrs from Seattle</span>
+          </div>
+        </div>
+        <div class="badges">
+          <span class="badge badge-priority">Must Do</span>
+          <span class="badge badge-hike">Hike</span>
+          <span class="badge badge-car">Car / Ferry</span>
+        </div>
+        <p class="place-description">
+          Mount Storm King is short, brutal, and absolutely worth it. The trail gains nearly 2,000 feet in about 1.5 miles — ropes are involved on the upper section. But the summit viewpoint rewards you with one of the best aerial views of Lake Crescent you'll ever see. The lake's impossibly blue water surrounded by ancient forest from directly above is a legitimately jaw-dropping sight. This is a hike that filters itself — not everyone makes it to the top, which means the summit is never crowded.
+        </p>
+        <div class="place-details">
+          <div class="detail-item"><span class="detail-label">Distance</span><span class="detail-value">3.8 miles RT</span></div>
+          <div class="detail-item"><span class="detail-label">Elevation</span><span class="detail-value">1,900 ft gain</span></div>
+          <div class="detail-item"><span class="detail-label">Difficulty</span><span class="detail-value">Very Hard / Exposed</span></div>
+          <div class="detail-item"><span class="detail-label">Best Month</span><span class="detail-value">June–Sept</span></div>
+          <div class="detail-item"><span class="detail-label">Pass</span><span class="detail-value">Olympic NP Entry ($35)</span></div>
+        </div>
+        <div class="place-tips">
+          <p class="place-tips-label">Tips</p>
+          <ul>
+            <li>Ropes on upper section are fixed — grip them, use your feet on the rock</li>
+            <li>Do NOT attempt in wet or icy conditions — genuinely dangerous</li>
+            <li>Wear grippy shoes (trail runners or hiking boots, not sneakers)</li>
+            <li>Best paired as part of the full Olympic Peninsula loop</li>
+          </ul>
+        </div>
+        <div class="place-pairings">
+          <span class="pairings-label">Pair with</span>
+          <span class="pairing-chip">Lake Crescent Lodge</span>
+          <span class="pairing-chip">Marymere Falls</span>
+          <span class="pairing-chip">Sol Duc Falls</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- WATERFALLS -->
+<div class="category-divider">
+  <h2><strong>Waterfalls</strong> — from roadside icons to deep forest secrets</h2>
+</div>
+
+<section class="section" id="waterfalls">
+  <p class="section-label">Category 02</p>
+  <h2 class="section-title">The <em>Waterfalls</em></h2>
+
+  <div class="places-grid two-col">
+
+    <!-- MULTNOMAH FALLS -->
+    <div class="place-card">
+      <div class="place-card-inner">
+        <div class="place-header">
+          <span class="place-number">W-01</span>
+          <div class="place-title-block">
+            <h3>Multnomah Falls</h3>
+            <span class="location-line">Columbia River Gorge, Oregon · ~3.5 hrs from Seattle</span>
+          </div>
+        </div>
+        <div class="badges">
+          <span class="badge badge-priority">Must Do</span>
+          <span class="badge badge-hike">Oregon Road Trip</span>
+          <span class="badge badge-car">Car</span>
+        </div>
+        <p class="place-description">
+          Multnomah Falls is Oregon's most famous waterfall and genuinely one of the most iconic sights in the entire Pacific Northwest. At 620 feet total drop (divided across two main tiers), it's massive — the scale hits you the moment you walk in. The 1925 Multnomah Falls Lodge sits at the base, and the Benson Bridge spans between the two tiers for the most famous photograph angle. Hiking up past the bridge to the overlook at the brink of the upper falls adds 2.4 miles round trip with 830 feet of elevation gain. For the full Wahkeena Loop (which passes dozens of additional waterfalls), it's 5.4 miles with 1,600 feet of gain.
+        </p>
+        <div class="place-details">
+          <div class="detail-item"><span class="detail-label">Falls Height</span><span class="detail-value">620 ft total</span></div>
+          <div class="detail-item"><span class="detail-label">Basic Hike</span><span class="detail-value">2.4 mi RT, 830 ft gain</span></div>
+          <div class="detail-item"><span class="detail-label">Full Loop</span><span class="detail-value">5.4 mi, 1,600 ft gain</span></div>
+          <div class="detail-item"><span class="detail-label">Drive</span><span class="detail-value">~3.5 hrs from Seattle</span></div>
+          <div class="detail-item"><span class="detail-label">Permit</span><span class="detail-value">Timed entry, $2 (May–Sep)</span></div>
+          <div class="detail-item"><span class="detail-label">Difficulty</span><span class="detail-value">Easy to Moderate</span></div>
+        </div>
+        <div class="place-tips">
+          <p class="place-tips-label">Tips</p>
+          <ul>
+            <li>Timed entry permits required 9 AM–6 PM, Memorial Day through Labor Day — book at recreation.gov</li>
+            <li>Arrive before 9 AM to avoid permit requirement and parking chaos</li>
+            <li>The Wahkeena Loop is a MUCH better experience than just the out-and-back</li>
+            <li>Benson Bridge is the shot — middle of the bridge facing the falls</li>
+            <li>Combine with Crown Point, Vista House, and Latourell Falls as a full Gorge day</li>
+          </ul>
+        </div>
+        <div class="place-pairings">
+          <span class="pairings-label">Pair with</span>
+          <span class="pairing-chip">Portland day trip</span>
+          <span class="pairing-chip">Crown Point Vista House</span>
+          <span class="pairing-chip">Devil's Punchbowl</span>
+          <span class="pairing-chip">Latourell Falls</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- FRANKLIN FALLS -->
+    <div class="place-card">
+      <div class="place-card-inner">
+        <div class="place-header">
+          <span class="place-number">W-02</span>
+          <div class="place-title-block">
+            <h3>Franklin Falls</h3>
+            <span class="location-line">Snoqualmie Pass, WA · 50 min from Seattle</span>
+          </div>
+        </div>
+        <div class="badges">
+          <span class="badge badge-priority">Flex</span>
+          <span class="badge badge-hike">Easy</span>
+          <span class="badge badge-car">Car</span>
+        </div>
+        <p class="place-description">
+          Franklin Falls is the easiest waterfall you can do near Seattle — 2 miles round trip, almost entirely flat, through beautiful old-growth forest. The falls themselves drop 70 feet into a mossy amphitheater that stays cold and misty even in summer. It's genuinely beautiful despite being so easy. This is the spot for a quick Thursday evening after work — leave Redmond at 5:30, arrive at the falls by 6:30, home by 8. Almost no elevation gain means everyone can do it.
+        </p>
+        <div class="place-details">
+          <div class="detail-item"><span class="detail-label">Distance</span><span class="detail-value">2 miles RT</span></div>
+          <div class="detail-item"><span class="detail-label">Elevation</span><span class="detail-value">~100 ft gain</span></div>
+          <div class="detail-item"><span class="detail-label">Difficulty</span><span class="detail-value">Very Easy</span></div>
+          <div class="detail-item"><span class="detail-label">Best Time</span><span class="detail-value">Year-round, Thu PM</span></div>
+        </div>
+        <div class="place-tips">
+          <p class="place-tips-label">Tips</p>
+          <ul>
+            <li>Trail follows a creek the entire way — very scenic even before the falls</li>
+            <li>Great for groups of any fitness level</li>
+            <li>Pair with Snoqualmie Falls (25 min away) for a double waterfall evening</li>
+          </ul>
+        </div>
+        <div class="place-pairings">
+          <span class="pairings-label">Pair with</span>
+          <span class="pairing-chip">Snoqualmie Falls</span>
+          <span class="pairing-chip">North Bend</span>
+          <span class="pairing-chip">Twin Falls</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- TWIN FALLS -->
+    <div class="place-card">
+      <div class="place-card-inner">
+        <div class="place-header">
+          <span class="place-number">W-03</span>
+          <div class="place-title-block">
+            <h3>Twin Falls</h3>
+            <span class="location-line">North Bend, WA · 35 min from Seattle</span>
+          </div>
+        </div>
+        <div class="badges">
+          <span class="badge badge-priority">Great Add</span>
+          <span class="badge badge-hike">Easy–Moderate</span>
+          <span class="badge badge-car">Car</span>
+        </div>
+        <p class="place-description">
+          Twin Falls sits in a gorge along the South Fork Snoqualmie River, with old-growth Douglas fir creating a cathedral-like forest canopy overhead. The falls themselves have two main tiers and the trail delivers a bridge-level view directly into the gorge. It's a step up from Franklin Falls in terms of scenery and effort while still remaining accessible. A great option when you want something genuinely beautiful without committing to a full hard hike.
+        </p>
+        <div class="place-details">
+          <div class="detail-item"><span class="detail-label">Distance</span><span class="detail-value">2.6 miles RT</span></div>
+          <div class="detail-item"><span class="detail-label">Elevation</span><span class="detail-value">500 ft gain</span></div>
+          <div class="detail-item"><span class="detail-label">Difficulty</span><span class="detail-value">Easy–Moderate</span></div>
+          <div class="detail-item"><span class="detail-label">Best Time</span><span class="detail-value">Spring/summer</span></div>
+          <div class="detail-item"><span class="detail-label">Pass</span><span class="detail-value">Discover Pass</span></div>
+        </div>
+        <div class="place-pairings">
+          <span class="pairings-label">Pair with</span>
+          <span class="pairing-chip">Rattlesnake Ledge</span>
+          <span class="pairing-chip">Franklin Falls</span>
+          <span class="pairing-chip">North Bend dinner</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SNOQUALMIE FALLS -->
+    <div class="place-card">
+      <div class="place-card-inner">
+        <div class="place-header">
+          <span class="place-number">W-04</span>
+          <div class="place-title-block">
+            <h3>Snoqualmie Falls</h3>
+            <span class="location-line">Snoqualmie, WA · 30 min from Seattle</span>
+          </div>
+        </div>
+        <div class="badges">
+          <span class="badge badge-priority">Must Do</span>
+          <span class="badge badge-culture">Viewpoint</span>
+          <span class="badge badge-car">Car</span>
+        </div>
+        <p class="place-description">
+          Snoqualmie Falls is 268 feet of raw Pacific Northwest power just 30 minutes from Seattle. There's an upper viewpoint right at the parking lot that gives the classic overhead shot, and a lower trail that descends to the base for the full spray-in-your-face experience. It's more of a viewpoint than a hike, but the falls are genuinely impressive — especially in spring when snowmelt swells the flow. The Salish Lodge perched on the cliff above the falls is the fancy dinner option if you want to treat yourself.
+        </p>
+        <div class="place-details">
+          <div class="detail-item"><span class="detail-label">Drive</span><span class="detail-value">~30 min from Seattle</span></div>
+          <div class="detail-item"><span class="detail-label">Effort</span><span class="detail-value">Viewpoint + optional short hike</span></div>
+          <div class="detail-item"><span class="detail-label">Cost</span><span class="detail-value">Free parking</span></div>
+          <div class="detail-item"><span class="detail-label">Best Month</span><span class="detail-value">May–June (peak flow)</span></div>
+        </div>
+        <div class="place-tips">
+          <p class="place-tips-label">Tips</p>
+          <ul>
+            <li>Take the lower trail down to the base — upper viewpoint is just the appetizer</li>
+            <li>Spring flow is dramatically higher than summer</li>
+            <li>Salish Lodge brunch on the cliff edge is actually worth it once</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- WALLACE FALLS -->
+    <div class="place-card">
+      <div class="place-card-inner">
+        <div class="place-header">
+          <span class="place-number">W-05</span>
+          <div class="place-title-block">
+            <h3>Wallace Falls</h3>
+            <span class="location-line">Gold Bar, WA · 1 hr from Seattle</span>
+          </div>
+        </div>
+        <div class="badges">
+          <span class="badge badge-priority">Great Add</span>
+          <span class="badge badge-hike">Moderate</span>
+          <span class="badge badge-car">Car</span>
+        </div>
+        <p class="place-description">
+          Wallace Falls is a series of cascades along the Wallace River — the main falls drop 265 feet in total across multiple tiers. The trail passes the lower, middle, and upper falls, each one distinct. The upper falls viewpoint requires more effort but delivers the most dramatic view. This is a reliable, well-maintained trail with consistently good water flow and beautiful forest. Good beginner option for anyone you have visiting Seattle who wants a "real" waterfall hike.
+        </p>
+        <div class="place-details">
+          <div class="detail-item"><span class="detail-label">Distance</span><span class="detail-value">5.6 miles RT</span></div>
+          <div class="detail-item"><span class="detail-label">Elevation</span><span class="detail-value">1,300 ft gain</span></div>
+          <div class="detail-item"><span class="detail-label">Difficulty</span><span class="detail-value">Moderate</span></div>
+          <div class="detail-item"><span class="detail-label">Pass</span><span class="detail-value">Discover Pass</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SOL DUC FALLS -->
+    <div class="place-card">
+      <div class="place-card-inner">
+        <div class="place-header">
+          <span class="place-number">W-06</span>
+          <div class="place-title-block">
+            <h3>Sol Duc Falls</h3>
+            <span class="location-line">Olympic National Park · 4.5 hrs from Seattle</span>
+          </div>
+        </div>
+        <div class="badges">
+          <span class="badge badge-priority">Must Do</span>
+          <span class="badge badge-hike">Easy</span>
+          <span class="badge badge-car">Car / Ferry</span>
+        </div>
+        <p class="place-description">
+          Sol Duc Falls is one of the most photogenic waterfalls in the Pacific Northwest, period. The falls split into multiple channels as they pour into a narrow basalt gorge — the wooden bridge above provides a perfectly framed view of the whole scene. The trail from the Sol Duc trailhead is only 1.6 miles round trip and mostly flat. The combination of old-growth forest, the rushing Sol Duc River, and the unexpected drama of the falls at the end makes this a must-stop on any Olympic Peninsula trip.
+        </p>
+        <div class="place-details">
+          <div class="detail-item"><span class="detail-label">Distance</span><span class="detail-value">1.6 miles RT</span></div>
+          <div class="detail-item"><span class="detail-label">Difficulty</span><span class="detail-value">Easy</span></div>
+          <div class="detail-item"><span class="detail-label">Pass</span><span class="detail-value">Olympic NP Entry</span></div>
+          <div class="detail-item"><span class="detail-label">Drive from PA</span><span class="detail-value">~45 min</span></div>
+        </div>
+        <div class="place-pairings">
+          <span class="pairings-label">Pair with</span>
+          <span class="pairing-chip">Lake Crescent</span>
+          <span class="pairing-chip">Hoh Rainforest</span>
+          <span class="pairing-chip">Hurricane Ridge</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- NATIONAL PARKS + BIG TRIPS -->
+<div class="category-divider">
+  <h2><strong>National Parks</strong> — the big ones you can't leave without doing</h2>
+</div>
+
+<section class="section" id="national-parks">
+  <p class="section-label">Category 03</p>
+  <h2 class="section-title">National Parks & <em>Big Trips</em></h2>
+
+  <!-- MOUNT RAINIER -->
+  <div class="mega-card" style="margin-bottom: 2px;">
+    <div class="mega-card-title">Mount Rainier National Park</div>
+    <p class="mega-card-sub">The single most iconic thing you can see from Seattle — up close. America the Beautiful Pass covers entry.</p>
+    <div class="badges" style="margin-bottom: 20px;">
+      <span class="badge badge-priority">Must Do</span>
+      <span class="badge badge-car">Car Required</span>
+    </div>
+    <p class="place-description">
+      Rainier dominates the Seattle skyline on clear days — a 14,411-foot active volcano wrapped in glaciers. Driving into the park and seeing it up close for the first time is one of those moments that genuinely stops you. The Paradise area is where most people go: wildflower meadows, the classic Skyline Trail loop, Myrtle Falls, and views of the Nisqually Glacier. Sunrise is the less-visited and equally spectacular alternative on the eastern side. Plan for one full day at Paradise and ideally a second day at Sunrise.
+    </p>
+    <div class="mega-stops">
+      <div class="mega-stop">
+        <h4>Paradise Area</h4>
+        <p>Wildflower meadows, Skyline Trail loop (5 mi), Myrtle Falls, glacial views. Best July–August.</p>
+      </div>
+      <div class="mega-stop">
+        <h4>Sunrise</h4>
+        <p>Eastern side, higher elevation (6,400 ft), less crowded, closest you can drive to Rainier. Open mid-July.</p>
+      </div>
+      <div class="mega-stop">
+        <h4>Spray Park</h4>
+        <p>8.4 mi RT hike through wildflowers with direct glacier views. Less touristy than Paradise.</p>
+      </div>
+      <div class="mega-stop">
+        <h4>Grove of the Patriarchs</h4>
+        <p>Ancient 1,000-year-old Douglas fir and cedar trees. Easy 1.5-mile loop near Ohanapecosh.</p>
+      </div>
+    </div>
+    <div class="place-tips">
+      <p class="place-tips-label">Key Logistics</p>
+      <ul>
+        <li>No timed entry reservations in 2026 — but arrive early anyway for parking (by 8 AM at Paradise)</li>
+        <li>America the Beautiful Pass covers the $35 entrance fee entirely</li>
+        <li>Drive from Seattle: ~1.5–2 hrs to Paradise, ~2.5 hrs to Sunrise</li>
+        <li>Paradise can have snow well into June — call ahead if going early season</li>
+        <li>Visitor centers have current conditions and bear canister rentals</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- OLYMPIC NATIONAL PARK -->
+  <div class="mega-card" id="road-trips" style="margin-bottom: 2px;">
+    <div class="mega-card-title">Olympic National Park + Peninsula Loop</div>
+    <p class="mega-card-sub">The best road trip you can do from Seattle. Plan 2–4 days minimum. Take the ferry from Edmonds for time savings.</p>
+    <div class="badges" style="margin-bottom: 20px;">
+      <span class="badge badge-priority">Must Do</span>
+      <span class="badge badge-car">Car Required</span>
+    </div>
+    <p class="place-description">
+      The Olympic Peninsula is one of the most ecologically diverse places in North America. In a single loop you pass through temperate rainforests, volcanic coastline, alpine meadows, quiet glacier-fed lakes, and enormous old-growth forests. No single trip around Seattle compares to this for sheer variety. The key is committing to at least two nights — rushing this loop is how people miss the best parts.
+    </p>
+    <div class="mega-stops">
+      <div class="mega-stop">
+        <h4>Hurricane Ridge</h4>
+        <p>5,242 ft. Panoramic Olympic Mountains views, wildflowers, deer everywhere. Easy access by car.</p>
+      </div>
+      <div class="mega-stop">
+        <h4>Lake Crescent</h4>
+        <p>Impossibly blue glacier-carved lake. Marymere Falls trail (2 mi RT). Storm King scramble above.</p>
+      </div>
+      <div class="mega-stop">
+        <h4>Sol Duc Falls</h4>
+        <p>Most photogenic waterfall on the peninsula. 1.6 mi RT from Sol Duc trailhead. Easy.</p>
+      </div>
+      <div class="mega-stop">
+        <h4>Hoh Rain Forest</h4>
+        <p>Moss-covered ancient forest. Hall of Mosses (0.8 mi loop), Spruce Nature Trail. Year-round.</p>
+      </div>
+      <div class="mega-stop">
+        <h4>Rialto Beach</h4>
+        <p>Dramatic driftwood coastline with sea stacks. Sunset here is one of the best in Washington.</p>
+      </div>
+      <div class="mega-stop">
+        <h4>Ruby Beach</h4>
+        <p>Most photogenic coastal section of Olympic. Sea stacks, tidepools, golden light.</p>
+      </div>
+      <div class="mega-stop">
+        <h4>Second Beach</h4>
+        <p>Short forest walk to an isolated beach. Less crowded than Rialto, equally beautiful.</p>
+      </div>
+      <div class="mega-stop">
+        <h4>Cape Flattery</h4>
+        <p>Northwesternmost point in the contiguous US. Boardwalk to ocean cliffs. 1.5 mi RT.</p>
+      </div>
+    </div>
+    <div class="place-tips">
+      <p class="place-tips-label">Logistics</p>
+      <ul>
+        <li>Take the Edmonds–Kingston ferry to save 1.5 hrs of driving around Puget Sound</li>
+        <li>Olympic roads are slow and winding — driving times are longer than maps suggest</li>
+        <li>Book lodging early: Lake Crescent Lodge, Kalaloch Lodge fill months in advance</li>
+        <li>Gas stations are sparse — fill up in Port Angeles or Forks</li>
+        <li>America the Beautiful Pass covers all Olympic NP entry fees</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- HOH RAIN FOREST -->
+  <div class="mega-card" id="hoh">
+    <div class="mega-card-title">Hoh Rain Forest</div>
+    <p class="mega-card-sub">Olympic National Park · ~4.5–5 hours from Seattle</p>
+    <div class="badges" style="margin-bottom: 20px;">
+      <span class="badge badge-priority">Must Do</span>
+      <span class="badge badge-car">Car Required</span>
+    </div>
+    <p class="place-description">
+      The Hoh Rain Forest is one of the rarest ecosystems in North America — a temperate rainforest receiving 140+ inches of rain per year. Walking through it feels cinematic. Massive Big Leaf Maple trees are draped in foot-thick carpets of clubmoss, everything is electric green, and the air is heavy with moisture. The scale of the old-growth trees (some Sitka spruce here are 500+ years old) makes you feel small in the best possible way. This is not a mountain summit experience — it's an atmosphere experience. The Hall of Mosses trail is the iconic short loop, but the Hoh River Trail going further out is where the real solitude lives.
+    </p>
+    <div class="mega-stops">
+      <div class="mega-stop">
+        <h4>Hall of Mosses</h4>
+        <p>0.8-mile loop. The most photographed section. Maple trees covered in hanging moss. Arrive early to beat crowds.</p>
+      </div>
+      <div class="mega-stop">
+        <h4>Spruce Nature Trail</h4>
+        <p>1.2-mile loop. River access points, giant Sitka spruce, more relaxed pace than Hall of Mosses.</p>
+      </div>
+      <div class="mega-stop">
+        <h4>Hoh River Trail</h4>
+        <p>Go as far as you want — 17 miles to Blue Glacier. Even 3–5 miles in delivers solitude and old growth.</p>
+      </div>
+    </div>
+    <div class="place-tips">
+      <p class="place-tips-label">Tips</p>
+      <ul>
+        <li>Arrive before 9 AM — summer visitor center area gets congested by late morning</li>
+        <li>Rain gear always. The forecast means nothing here.</li>
+        <li>Food options near the Hoh are basically nonexistent — pack everything</li>
+        <li>Cell service is effectively zero from the trailhead inward</li>
+        <li>Pair with Rialto Beach or Ruby Beach the same day if doing the full Olympic loop</li>
+      </ul>
+    </div>
+  </div>
+
+</section>
+
+
+<!-- COASTAL -->
+<div class="category-divider">
+  <h2><strong>Coast & Coast Roads</strong> — Oregon coast, sea stacks, and collapsed cave geology</h2>
+</div>
+
+<section class="section">
+  <p class="section-label">Category 04</p>
+  <h2 class="section-title">Coast & <em>Oregon</em></h2>
+
+  <div class="places-grid two-col">
+
+    <!-- DEVIL'S PUNCHBOWL -->
+    <div class="place-card">
+      <div class="place-card-inner">
+        <div class="place-header">
+          <span class="place-number">C-01</span>
+          <div class="place-title-block">
+            <h3>Devil's Punchbowl</h3>
+            <span class="location-line">Otter Rock, Oregon · ~5 hours from Seattle</span>
+          </div>
+        </div>
+        <div class="badges">
+          <span class="badge badge-priority">Great Add</span>
+          <span class="badge badge-adventure">Oregon Coast</span>
+          <span class="badge badge-car">Car</span>
+        </div>
+        <p class="place-description">
+          Devil's Punchbowl is a collapsed sea cave — two cavern roofs caved in centuries ago, leaving a circular rock amphitheater open to the ocean below. During high tide, waves surge into the bowl and swirl violently, sending spray upward. During low tide you can climb down and walk inside the bowl itself, which feels surreal. The surrounding coastline is dramatic and rugged, dotted with tidepools and rock formations. It's best paired with nearby Beverly Beach, the Cape Foulweather viewpoint, and a drive down the Oregon Coast Highway.
+        </p>
+        <div class="place-details">
+          <div class="detail-item"><span class="detail-label">Drive</span><span class="detail-value">~5 hrs from Seattle</span></div>
+          <div class="detail-item"><span class="detail-label">Cost</span><span class="detail-value">Free</span></div>
+          <div class="detail-item"><span class="detail-label">Best Time</span><span class="detail-value">High tide for drama, low tide for exploration</span></div>
+        </div>
+        <div class="place-tips">
+          <p class="place-tips-label">Tips</p>
+          <ul>
+            <li>Check tide charts at tideschart.com before visiting</li>
+            <li>Cliff edges are unfenced — stay aware, especially in wind</li>
+            <li>Beverly Beach just north is a beautiful long ocean beach for a walk</li>
+            <li>Combine with Cannon Beach, Thor's Well, and Newport for a full Oregon Coast weekend</li>
+          </ul>
+        </div>
+        <div class="place-pairings">
+          <span class="pairings-label">Pair with</span>
+          <span class="pairing-chip">Cannon Beach</span>
+          <span class="pairing-chip">Thor's Well</span>
+          <span class="pairing-chip">Newport waterfront</span>
+          <span class="pairing-chip">Multnomah Falls</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CAPE FLATTERY -->
+    <div class="place-card">
+      <div class="place-card-inner">
+        <div class="place-header">
+          <span class="place-number">C-02</span>
+          <div class="place-title-block">
+            <h3>Cape Flattery</h3>
+            <span class="location-line">Neah Bay, WA · 3.5 hrs from Seattle</span>
+          </div>
+        </div>
+        <div class="badges">
+          <span class="badge badge-priority">Must Do</span>
+          <span class="badge badge-hike">Easy</span>
+          <span class="badge badge-car">Car</span>
+        </div>
+        <p class="place-description">
+          The northwesternmost point in the contiguous United States — a short boardwalk trail through Pacific Northwest forest that ends at a series of timber platforms overlooking dramatic sea cliffs, offshore rock arches, sea caves, and open Pacific Ocean. Puffins nest on the sea stacks offshore in summer. The Makah Nation manages this area and requires a recreation permit ($10). The remoteness of the drive (through the Makah Reservation) is part of the adventure — you genuinely feel like you're at the edge of the continent.
+        </p>
+        <div class="place-details">
+          <div class="detail-item"><span class="detail-label">Distance</span><span class="detail-value">1.5 miles RT</span></div>
+          <div class="detail-item"><span class="detail-label">Difficulty</span><span class="detail-value">Easy</span></div>
+          <div class="detail-item"><span class="detail-label">Permit</span><span class="detail-value">Makah Recreation Permit ($10)</span></div>
+          <div class="detail-item"><span class="detail-label">Drive</span><span class="detail-value">3.5 hrs from Seattle</span></div>
+        </div>
+        <div class="place-tips">
+          <p class="place-tips-label">Tips</p>
+          <ul>
+            <li>Buy Makah permit online or at the Neah Bay gas station</li>
+            <li>Look for tufted puffins on the sea stacks in June–July</li>
+            <li>Pair with Shi Shi Beach (2-mile walk) nearby for a full day</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- WATER SPORTS -->
+<div class="category-divider">
+  <h2><strong>Water Sports</strong> — paddle boarding, kayaking, and everything wet</h2>
+</div>
+
+<section class="section" id="water-sports">
+  <p class="section-label">Category 05</p>
+  <h2 class="section-title">Water <em>Activities</em></h2>
+
+  <div class="places-grid two-col">
+
+    <div class="place-card">
+      <div class="place-card-inner">
+        <div class="place-header">
+          <span class="place-number">WS-01</span>
+          <div class="place-title-block">
+            <h3>Lake Union — Kayak & Paddleboard</h3>
+            <span class="location-line">South Lake Union, Seattle · Transit accessible</span>
+          </div>
+        </div>
+        <div class="badges">
+          <span class="badge badge-priority">Must Do</span>
+          <span class="badge badge-water">Water Sport</span>
+          <span class="badge badge-transit">Transit</span>
+        </div>
+        <p class="place-description">
+          Lake Union in Seattle summer is its own culture. You're on the water surrounded by houseboats, floatplanes landing and taking off, the entire downtown skyline, and Gas Works Park on the north shore. Paddleboarding at golden hour (8:30–9 PM in June) is genuinely one of the best experiences the entire internship will offer. Northwest Outdoor Center and Agua Verde are the main rental spots. NWOC sits right on the lake; Agua Verde combines kayak rental with a Mexican restaurant, which is a great pairing.
+        </p>
+        <div class="place-details">
+          <div class="detail-item"><span class="detail-label">Rental Spots</span><span class="detail-value">NWOC, Agua Verde, UW</span></div>
+          <div class="detail-item"><span class="detail-label">SUP/Kayak Cost</span><span class="detail-value">~$20–35/hour</span></div>
+          <div class="detail-item"><span class="detail-label">Best Time</span><span class="detail-value">Thursday 6–9 PM golden hour</span></div>
+          <div class="detail-item"><span class="detail-label">Transit</span><span class="detail-value">Yes — SLU streetcar + walk</span></div>
+        </div>
+        <div class="place-tips">
+          <p class="place-tips-label">Tips</p>
+          <ul>
+            <li>Thursday evenings are the secret — warm weather, fewer weekend crowds</li>
+            <li>Paddle toward Gas Works and back for the skyline + park combo shot</li>
+            <li>Book rentals online especially on weekends — spots fill up</li>
+            <li>Bring a waterproof phone case — you'll want your camera</li>
+          </ul>
+        </div>
+        <div class="place-pairings">
+          <span class="pairings-label">Pair with</span>
+          <span class="pairing-chip">Gas Works Park sunset</span>
+          <span class="pairing-chip">Fremont dinner</span>
+          <span class="pairing-chip">Eastlake walk</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="place-card">
+      <div class="place-card-inner">
+        <div class="place-header">
+          <span class="place-number">WS-02</span>
+          <div class="place-title-block">
+            <h3>Green Lake — Paddle & Beach</h3>
+            <span class="location-line">Green Lake, Seattle · Transit accessible</span>
+          </div>
+        </div>
+        <div class="badges">
+          <span class="badge badge-priority">Great Add</span>
+          <span class="badge badge-water">Water Sport</span>
+          <span class="badge badge-transit">Transit</span>
+        </div>
+        <p class="place-description">
+          Green Lake is Seattle's most beloved neighborhood lake — a 2.8-mile paved loop around the water with beaches, open lawn, and constant summer energy. Paddle boat and rowboat rentals are available at the boathouse. The lake warms up significantly by late June, making it genuinely swimmable. The surrounding park draws every demographic in Seattle on summer evenings, which gives it an excellent people-watching and casual outdoor vibe.
+        </p>
+        <div class="place-details">
+          <div class="detail-item"><span class="detail-label">Loop</span><span class="detail-value">2.8 miles around lake</span></div>
+          <div class="detail-item"><span class="detail-label">Rentals</span><span class="detail-value">Paddle boats, rowboats</span></div>
+          <div class="detail-item"><span class="detail-label">Swimming</span><span class="detail-value">Yes — designated swim areas</span></div>
+          <div class="detail-item"><span class="detail-label">Best Time</span><span class="detail-value">Summer evenings</span></div>
+        </div>
+        <div class="place-pairings">
+          <span class="pairings-label">Pair with</span>
+          <span class="pairing-chip">Phinney Ridge food</span>
+          <span class="pairing-chip">Fremont troll</span>
+          <span class="pairing-chip">Woodland Park Zoo</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="place-card">
+      <div class="place-card-inner">
+        <div class="place-header">
+          <span class="place-number">WS-03</span>
+          <div class="place-title-block">
+            <h3>Leavenworth River Tubing</h3>
+            <span class="location-line">Leavenworth, WA · 2.5 hrs from Seattle</span>
+          </div>
+        </div>
+        <div class="badges">
+          <span class="badge badge-priority">Great Add</span>
+          <span class="badge badge-water">Water Sport</span>
+          <span class="badge badge-car">Car</span>
+        </div>
+        <p class="place-description">
+          The Wenatchee River through Leavenworth is perfect for tubing in July — warm enough to enjoy, clear mountain water, and the scenery of the Cascade foothills around you. Multiple outfitters in town rent tubes and provide shuttle service back to the put-in. It's low-commitment, social, and one of those summer experiences that's basically pure fun. Pair with Colchuck Lake in the morning for the ultimate Leavenworth day.
+        </p>
+        <div class="place-details">
+          <div class="detail-item"><span class="detail-label">Best Month</span><span class="detail-value">July (warmer water)</span></div>
+          <div class="detail-item"><span class="detail-label">Cost</span><span class="detail-value">~$20–30 with tube + shuttle</span></div>
+          <div class="detail-item"><span class="detail-label">Duration</span><span class="detail-value">1.5–3 hrs on water</span></div>
+        </div>
+        <div class="place-tips">
+          <p class="place-tips-label">Tips</p>
+          <ul>
+            <li>Wenatchee Riverfront Park area is the main put-in spot</li>
+            <li>Water is cold in June — wait until July for comfortable tubing</li>
+            <li>Secure your phone. Dry bags are essential.</li>
+            <li>Multiple outfitters on US-2 rent tubes and run shuttles</li>
+          </ul>
+        </div>
+        <div class="place-pairings">
+          <span class="pairings-label">Pair with</span>
+          <span class="pairing-chip">Colchuck Lake (morning)</span>
+          <span class="pairing-chip">Leavenworth town dinner</span>
+          <span class="pairing-chip">Icicle Brewing</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="place-card">
+      <div class="place-card-inner">
+        <div class="place-header">
+          <span class="place-number">WS-04</span>
+          <div class="place-title-block">
+            <h3>Alki Beach — Paddleboard + Sunset</h3>
+            <span class="location-line">West Seattle · 25 min from Capitol Hill</span>
+          </div>
+        </div>
+        <div class="badges">
+          <span class="badge badge-priority">Must Do</span>
+          <span class="badge badge-water">Water Sport</span>
+          <span class="badge badge-car">Car</span>
+        </div>
+        <p class="place-description">
+          Alki Beach is Seattle's answer to a Southern California beach scene — a long stretch of sand along Puget Sound with the Olympic Mountains across the water and Mount Rainier visible to the south on clear days. You can rent paddleboards and kayaks from Alki Kayak Tours on the beach. The sunset here is spectacular — Rainier turns pink while the Olympics silhouette against the orange sky. After the sun goes down, the beach strip has restaurants and bars that stay busy through the evening.
+        </p>
+        <div class="place-details">
+          <div class="detail-item"><span class="detail-label">Rentals</span><span class="detail-value">Alki Kayak Tours</span></div>
+          <div class="detail-item"><span class="detail-label">Best Time</span><span class="detail-value">Late afternoon to sunset</span></div>
+          <div class="detail-item"><span class="detail-label">Transit</span><span class="detail-value">C Line bus + walk</span></div>
+        </div>
+        <div class="place-pairings">
+          <span class="pairings-label">Pair with</span>
+          <span class="pairing-chip">Marination Ma Kai</span>
+          <span class="pairing-chip">West Seattle dinner strip</span>
+          <span class="pairing-chip">Golden Gardens</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ADVENTURE SPORTS -->
+<div class="category-divider">
+  <h2><strong>Adrenaline</strong> — the things you'll actually tell people about back home</h2>
+</div>
+
+<section class="section" id="adventure">
+  <p class="section-label">Category 06</p>
+  <h2 class="section-title"><em>Adventure</em> Sports</h2>
+
+  <div class="places-grid two-col">
+
+    <div class="place-card">
+      <div class="place-card-inner">
+        <div class="place-header">
+          <span class="place-number">A-01</span>
+          <div class="place-title-block">
+            <h3>Skydive Snohomish</h3>
+            <span class="location-line">Harvey Field, Snohomish · 35 min from Seattle</span>
+          </div>
+        </div>
+        <div class="badges">
+          <span class="badge badge-priority">Must Do</span>
+          <span class="badge badge-adventure">Adventure</span>
+          <span class="badge badge-car">Car</span>
+        </div>
+        <p class="place-description">
+          Skydive Snohomish is one of the most highly rated dropzones in the Pacific Northwest and it's only 35 minutes from Seattle. Tandem jumps exit at 13,500 feet with 60 seconds of freefall and views of the Cascade Range, Mount Rainier, the Olympics, Puget Sound, and the Seattle skyline on the way down. The scenery from a Pacific Northwest skydive is genuinely unreal compared to jumping over flat terrain. This is the single biggest bucket list item of the summer — book it early because clear-sky weekend slots fill weeks in advance.
+        </p>
+        <div class="place-details">
+          <div class="detail-item"><span class="detail-label">Location</span><span class="detail-value">Harvey Field, Snohomish</span></div>
+          <div class="detail-item"><span class="detail-label">Cost</span><span class="detail-value">~$220–280 tandem</span></div>
+          <div class="detail-item"><span class="detail-label">Altitude</span><span class="detail-value">13,500 ft exit</span></div>
+          <div class="detail-item"><span class="detail-label">Freefall</span><span class="detail-value">~60 seconds</span></div>
+          <div class="detail-item"><span class="detail-label">Video Add-on</span><span class="detail-value">~$100 extra</span></div>
+          <div class="detail-item"><span class="detail-label">Book Via</span><span class="detail-value">skydivesnohomish.com</span></div>
+        </div>
+        <div class="place-tips">
+          <p class="place-tips-label">Tips</p>
+          <ul>
+            <li>Book 2–3 weeks ahead for weekend slots in July</li>
+            <li>Get the video — seriously. You won't regret it.</li>
+            <li>Weather cancellations happen — have a backup plan for the day</li>
+            <li>Wear comfortable, close-fitting clothes; no loose sandals</li>
+            <li>Arrive 30–45 min early for paperwork and ground training</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="place-card">
+      <div class="place-card-inner">
+        <div class="place-header">
+          <span class="place-number">A-02</span>
+          <div class="place-title-block">
+            <h3>Paragliding — Poo Poo Point</h3>
+            <span class="location-line">Tiger Mountain, Issaquah · 35 min from Seattle</span>
+          </div>
+        </div>
+        <div class="badges">
+          <span class="badge badge-priority">Great Add</span>
+          <span class="badge badge-adventure">Adventure</span>
+          <span class="badge badge-car">Car</span>
+        </div>
+        <p class="place-description">
+          Poo Poo Point is one of the best paragliding launch sites in Washington and possibly the most accessible. Tandem paragliding flights launch from the meadow (which you can hike to) and glide out over the Snoqualmie Valley. Even if you just hike up and watch the paragliders launch (not fly yourself), it's a legitimately impressive thing to see. For tandem flights, Evergreen Soaring and other operators run tandem launches from this site. The flight itself is quieter and more serene than skydiving — a completely different kind of experience.
+        </p>
+        <div class="place-details">
+          <div class="detail-item"><span class="detail-label">Launch Site</span><span class="detail-value">Tiger Mountain / Poo Poo Point</span></div>
+          <div class="detail-item"><span class="detail-label">Cost</span><span class="detail-value">~$150–200 tandem</span></div>
+          <div class="detail-item"><span class="detail-label">Duration</span><span class="detail-value">15–30 min in air</span></div>
+          <div class="detail-item"><span class="detail-label">Weather Dependent</span><span class="detail-value">Yes — wind-dependent</span></div>
+        </div>
+        <div class="place-tips">
+          <p class="place-tips-label">Tips</p>
+          <ul>
+            <li>Check with local operators: Evergreen Soaring, Paraglide Seattle</li>
+            <li>Best days are thermal-producing sunny afternoons</li>
+            <li>Even just watching the launches from the meadow is worth the hike</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="place-card">
+      <div class="place-card-inner">
+        <div class="place-header">
+          <span class="place-number">A-03</span>
+          <div class="place-title-block">
+            <h3>White Water Rafting — Wenatchee River</h3>
+            <span class="location-line">Leavenworth area · 2.5 hrs from Seattle</span>
+          </div>
+        </div>
+        <div class="badges">
+          <span class="badge badge-priority">Great Add</span>
+          <span class="badge badge-adventure">Adventure</span>
+          <span class="badge badge-car">Car</span>
+        </div>
+        <p class="place-description">
+          The Wenatchee River is Washington's premier whitewater river, with a range of rapids from Class II floats to Class IV technical sections. Multiple outfitters in Leavenworth and Cashmere run full and half-day guided trips. The scenery — forested canyon walls and Cascade peaks — makes this a visually spectacular experience even during calmer water stretches. Best in late May and June when snowmelt peaks. Late July water levels drop and the river mellows out.
+        </p>
+        <div class="place-details">
+          <div class="detail-item"><span class="detail-label">Difficulty</span><span class="detail-value">Class II–IV depending on section</span></div>
+          <div class="detail-item"><span class="detail-label">Cost</span><span class="detail-value">~$60–120 guided trip</span></div>
+          <div class="detail-item"><span class="detail-label">Best Month</span><span class="detail-value">May–June (high water)</span></div>
+          <div class="detail-item"><span class="detail-label">Operators</span><span class="detail-value">Leavenworth Outdoor Center, River Riders</span></div>
+        </div>
+        <div class="place-pairings">
+          <span class="pairings-label">Pair with</span>
+          <span class="pairing-chip">Colchuck Lake</span>
+          <span class="pairing-chip">Leavenworth town</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="place-card">
+      <div class="place-card-inner">
+        <div class="place-header">
+          <span class="place-number">A-04</span>
+          <div class="place-title-block">
+            <h3>Cliff Jumping — Rattlesnake / Index</h3>
+            <span class="location-line">Various · 30–60 min from Seattle</span>
+          </div>
+        </div>
+        <div class="badges">
+          <span class="badge badge-priority">Flex</span>
+          <span class="badge badge-adventure">Adventure</span>
+          <span class="badge badge-car">Car</span>
+        </div>
+        <p class="place-description">
+          Multiple spots around Seattle's foothills have summer cliff jumping into clean mountain water. The Skykomish River near Index has popular swimming holes with jumps of varying heights. Lake Serene (near Index) has deep clear water. These are not officially sanctioned and require judgment about conditions — but they're a legit Pacific Northwest summer experience that locals do every year. Scout carefully, never jump blind, and check water depth.
+        </p>
+        <div class="place-details">
+          <div class="detail-item"><span class="detail-label">Cost</span><span class="detail-value">Free</span></div>
+          <div class="detail-item"><span class="detail-label">Best Month</span><span class="detail-value">July (warmer water)</span></div>
+          <div class="detail-item"><span class="detail-label">Safety</span><span class="detail-value">Check water depth first</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- LEAVENWORTH -->
+<div class="category-divider">
+  <h2><strong>Leavenworth</strong> — Bavaria in the Cascades</h2>
+</div>
+
+<section class="section">
+  <p class="section-label">Category 07</p>
+  <h2 class="section-title"><em>Leavenworth</em> Weekend</h2>
+
+  <div class="mega-card">
+    <div class="mega-card-title">Leavenworth, Washington</div>
+    <p class="mega-card-sub">2–2.5 hours from Seattle · Best as an overnight trip · Best paired with Colchuck Lake</p>
+    <p class="place-description">
+      Leavenworth is a Bavarian-themed mountain town that sounds cheesy until you actually go. The real draw isn't the town itself — it's the fact that you're surrounded by the Cascades with incredible hiking, river tubing, and outdoor access, and then you walk back into a town with good German food, craft beer, and a surprisingly fun downtown strip. The combination is legitimately excellent. Go hike Colchuck in the morning, tube the river in the afternoon, and spend the evening eating at München Haus and walking the lit-up downtown at sunset.
+    </p>
+    <div class="mega-stops">
+      <div class="mega-stop">
+        <h4>Downtown Walk</h4>
+        <p>Bavarian-themed main street. Better at dusk when everything lights up. Shops, bakeries, candy stores.</p>
+      </div>
+      <div class="mega-stop">
+        <h4>München Haus</h4>
+        <p>Outdoor beer garden with bratwurst. Best casual eat in town. Gets busy — go early dinner.</p>
+      </div>
+      <div class="mega-stop">
+        <h4>Icicle Brewing Company</h4>
+        <p>Local brewery with outdoor seating. Very relaxed post-hike vibe.</p>
+      </div>
+      <div class="mega-stop">
+        <h4>Waterfront Park</h4>
+        <p>Wenatchee River access in town. Good for an evening walk or quick swim.</p>
+      </div>
+      <div class="mega-stop">
+        <h4>Colchuck Lake</h4>
+        <p>30 min outside town. The best day hike you can attach to a Leavenworth trip.</p>
+      </div>
+      <div class="mega-stop">
+        <h4>Icicle Gorge Trail</h4>
+        <p>4-mile loop through a forested gorge along Icicle Creek. Easy and beautiful.</p>
+      </div>
+    </div>
+    <div class="place-tips">
+      <p class="place-tips-label">Logistics</p>
+      <ul>
+        <li>Summer weekends are extremely crowded — Friday evening arrival is better than Saturday morning</li>
+        <li>Hotels downtown book fast — Airbnb cabins outside town are often better value</li>
+        <li>US-2 drive itself is beautiful — stop at Stevens Pass if conditions allow</li>
+        <li>Best done as an overnight: hike Saturday, town + river Sunday morning, drive home</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+
+<!-- SEATTLE CITY -->
+<div class="category-divider">
+  <h2><strong>Seattle City</strong> — neighborhoods, views, and hidden spots</h2>
+</div>
+
+<section class="section" id="seattle">
+  <p class="section-label">Category 08</p>
+  <h2 class="section-title">Seattle <em>City</em></h2>
+
+  <div class="places-grid two-col">
+
+    <div class="place-card">
+      <div class="place-card-inner">
+        <div class="place-header">
+          <span class="place-number">S-01</span>
+          <div class="place-title-block">
+            <h3>Kerry Park Sunset</h3>
+            <span class="location-line">Queen Anne, Seattle · Transit accessible</span>
+          </div>
+        </div>
+        <div class="badges">
+          <span class="badge badge-priority">Must Do</span>
+          <span class="badge badge-culture">Viewpoint</span>
+          <span class="badge badge-transit">Transit</span>
+        </div>
+        <p class="place-description">
+          Kerry Park is the definitive Seattle skyline viewpoint — Space Needle centered in the frame with downtown, Elliott Bay, and Mount Rainier behind it. Every travel photo of Seattle you've ever seen was taken from here or near here. The park is tiny (just a railing and a small overlook) but the view is enormous. Go at golden hour: the city lights up, Rainier turns pink, and the Space Needle glows. This is a first-week-of-the-internship activity — do it as soon as possible.
+        </p>
+        <div class="place-details">
+          <div class="detail-item"><span class="detail-label">Best Time</span><span class="detail-value">1 hr before sunset</span></div>
+          <div class="detail-item"><span class="detail-label">Sunset (June/July)</span><span class="detail-value">~9:00–9:15 PM</span></div>
+          <div class="detail-item"><span class="detail-label">Cost</span><span class="detail-value">Free</span></div>
+          <div class="detail-item"><span class="detail-label">Transit</span><span class="detail-value">Bus 2 or 13 from downtown</span></div>
+        </div>
+        <div class="place-pairings">
+          <span class="pairings-label">Pair with</span>
+          <span class="pairing-chip">Queen Anne dinner</span>
+          <span class="pairing-chip">Seattle Center</span>
+          <span class="pairing-chip">Space Needle</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="place-card">
+      <div class="place-card-inner">
+        <div class="place-header">
+          <span class="place-number">S-02</span>
+          <div class="place-title-block">
+            <h3>Pike Place Market</h3>
+            <span class="location-line">Downtown Seattle · Transit accessible</span>
+          </div>
+        </div>
+        <div class="badges">
+          <span class="badge badge-priority">Must Do</span>
+          <span class="badge badge-culture">Culture</span>
+          <span class="badge badge-transit">Transit</span>
+        </div>
+        <p class="place-description">
+          Pike Place is touristy and absolutely worth multiple visits. The key is not treating it as a quick pass-through. The main level has the fish throwers, flower vendors, and classic chaos. But the lower market and the arcade underneath is where it gets genuinely interesting — small artisan shops, hidden restaurants, and a quieter atmosphere that most visitors never find. Spend 2–3 hours minimum, eat your way through it, and explore the waterfront stairs down to Elliott Bay.
+        </p>
+        <div class="place-details">
+          <div class="detail-item"><span class="detail-label">Hours</span><span class="detail-value">Mon–Sat 9AM–6PM, Sun 9AM–5PM</span></div>
+          <div class="detail-item"><span class="detail-label">Best Time</span><span class="detail-value">Weekday morning (less crowded)</span></div>
+          <div class="detail-item"><span class="detail-label">Must Eat</span><span class="detail-value">Pike Place Chowder, Beecher's, Mee Sum</span></div>
+        </div>
+        <div class="place-tips">
+          <p class="place-tips-label">Tips</p>
+          <ul>
+            <li>Go early on a weekday — weekend midday is shoulder-to-shoulder</li>
+            <li>The lower market arcade has hidden gems most tourists miss entirely</li>
+            <li>Daily Dozen Donuts are worth the line (mini donuts made fresh)</li>
+            <li>Gum Wall is one block south — grimy tourist thing but everyone visits once</li>
+          </ul>
+        </div>
+        <div class="place-pairings">
+          <span class="pairings-label">Pair with</span>
+          <span class="pairing-chip">Waterfront walk</span>
+          <span class="pairing-chip">Seattle Great Wheel</span>
+          <span class="pairing-chip">Pioneer Square</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="place-card">
+      <div class="place-card-inner">
+        <div class="place-header">
+          <span class="place-number">S-03</span>
+          <div class="place-title-block">
+            <h3>Gas Works Park</h3>
+            <span class="location-line">North Seattle · Transit accessible</span>
+          </div>
+        </div>
+        <div class="badges">
+          <span class="badge badge-priority">Must Do</span>
+          <span class="badge badge-culture">City Park</span>
+          <span class="badge badge-transit">Transit</span>
+        </div>
+        <p class="place-description">
+          Gas Works Park is one of the most interesting public parks in America — the rusting infrastructure of a former gasification plant turned into public art and parkland on Lake Union's north shore. The hill at the back of the park gives a perfect downtown skyline view. In summer, kite flyers, picnickers, kayakers, and paddleboarders fill the surrounding area. The industrial-meets-nature aesthetic is completely unique. This is a golden-hour location.
+        </p>
+        <div class="place-details">
+          <div class="detail-item"><span class="detail-label">Cost</span><span class="detail-value">Free</span></div>
+          <div class="detail-item"><span class="detail-label">Best Time</span><span class="detail-value">Sunset / golden hour</span></div>
+          <div class="detail-item"><span class="detail-label">Transit</span><span class="detail-value">Bus + walk along lake</span></div>
+        </div>
+        <div class="place-pairings">
+          <span class="pairings-label">Pair with</span>
+          <span class="pairing-chip">Lake Union kayak</span>
+          <span class="pairing-chip">Fremont dinner</span>
+          <span class="pairing-chip">Eastlake walk</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="place-card">
+      <div class="place-card-inner">
+        <div class="place-header">
+          <span class="place-number">S-04</span>
+          <div class="place-title-block">
+            <h3>Smith Tower Observatory</h3>
+            <span class="location-line">Pioneer Square, Seattle · Transit accessible</span>
+          </div>
+        </div>
+        <div class="badges">
+          <span class="badge badge-priority">Great Add</span>
+          <span class="badge badge-culture">Culture / Views</span>
+          <span class="badge badge-transit">Transit</span>
+        </div>
+        <p class="place-description">
+          Smith Tower is Seattle's original skyscraper (1914) and still one of the most charming spots in the city. The 35th-floor observation deck is open-air — a wraparound platform that's smaller and more intimate than the Space Needle but gives you an incredible view of Puget Sound, downtown, Pioneer Square below, and the mountains. The building's lobby has gorgeous historic Chinese Room decor. The bar on the observation deck serves cocktails, making this a great date or friend-group evening spot.
+        </p>
+        <div class="place-details">
+          <div class="detail-item"><span class="detail-label">Cost</span><span class="detail-value">~$25 admission</span></div>
+          <div class="detail-item"><span class="detail-label">Hours</span><span class="detail-value">Check smithtower.com</span></div>
+          <div class="detail-item"><span class="detail-label">Best Time</span><span class="detail-value">Sunset cocktails</span></div>
+        </div>
+        <div class="place-pairings">
+          <span class="pairings-label">Pair with</span>
+          <span class="pairing-chip">Pioneer Square</span>
+          <span class="pairing-chip">Underground Tour</span>
+          <span class="pairing-chip">Capitol Hill dinner</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="place-card">
+      <div class="place-card-inner">
+        <div class="place-header">
+          <span class="place-number">S-05</span>
+          <div class="place-title-block">
+            <h3>Fremont Neighborhood</h3>
+            <span class="location-line">Fremont, Seattle · Transit accessible</span>
+          </div>
+        </div>
+        <div class="badges">
+          <span class="badge badge-priority">Must Do</span>
+          <span class="badge badge-culture">Neighborhood</span>
+          <span class="badge badge-transit">Transit</span>
+        </div>
+        <p class="place-description">
+          Fremont calls itself the "Center of the Universe" and has the personality to back it up. It's Seattle's most eccentric neighborhood — home to a giant Lenin statue, an 18-foot troll sculpture under the Aurora Bridge, a Sunday market, canal views, and excellent restaurants and bars. The Fremont Troll is legitimately impressive up close. Sunday brunch culture here is serious. The neighborhood is walkable and works perfectly as a destination after kayaking on Lake Union.
+        </p>
+        <div class="place-details">
+          <div class="detail-item"><span class="detail-label">Highlights</span><span class="detail-value">Fremont Troll, Lenin statue, Sunday Market</span></div>
+          <div class="detail-item"><span class="detail-label">Best Day</span><span class="detail-value">Sunday morning</span></div>
+        </div>
+        <div class="place-pairings">
+          <span class="pairings-label">Pair with</span>
+          <span class="pairing-chip">Gas Works Park</span>
+          <span class="pairing-chip">Lake Union kayak</span>
+          <span class="pairing-chip">Ballard walk</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="place-card">
+      <div class="place-card-inner">
+        <div class="place-header">
+          <span class="place-number">S-06</span>
+          <div class="place-title-block">
+            <h3>Ballard Neighborhood</h3>
+            <span class="location-line">Ballard, Seattle · Transit accessible</span>
+          </div>
+        </div>
+        <div class="badges">
+          <span class="badge badge-priority">Great Add</span>
+          <span class="badge badge-culture">Neighborhood</span>
+          <span class="badge badge-transit">Transit</span>
+        </div>
+        <p class="place-description">
+          Ballard is where Seattle's Scandinavian fishing heritage meets a modern neighborhood full of craft breweries, excellent restaurants, and Golden Gardens beach. The Ballard Locks are genuinely fascinating — you can watch boats pass through the locks and observe salmon through underwater viewing windows during spawning season. The Sunday Farmers Market on Ballard Ave is one of the best in Seattle. End the day at Golden Gardens Park for the best accessible beach sunset in the city.
+        </p>
+        <div class="place-details">
+          <div class="detail-item"><span class="detail-label">Highlights</span><span class="detail-value">Locks, Farmers Market (Sun), Golden Gardens</span></div>
+          <div class="detail-item"><span class="detail-label">Best Day</span><span class="detail-value">Sunday</span></div>
+        </div>
+        <div class="place-pairings">
+          <span class="pairings-label">Pair with</span>
+          <span class="pairing-chip">Fremont</span>
+          <span class="pairing-chip">Golden Gardens sunset</span>
+          <span class="pairing-chip">Stoup Brewing</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="place-card">
+      <div class="place-card-inner">
+        <div class="place-header">
+          <span class="place-number">S-07</span>
+          <div class="place-title-block">
+            <h3>Capitol Hill</h3>
+            <span class="location-line">Capitol Hill, Seattle · Transit accessible</span>
+          </div>
+        </div>
+        <div class="badges">
+          <span class="badge badge-priority">Must Do</span>
+          <span class="badge badge-culture">Neighborhood / Nightlife</span>
+          <span class="badge badge-transit">Transit</span>
+        </div>
+        <p class="place-description">
+          Capitol Hill is the social heart of Seattle — the neighborhood with the best bars, most interesting restaurants, best coffee shops, best vintage stores, and best nightlife energy. Broadway is the main artery. The density of good options is higher here than anywhere else in the city. This is where you'll spend most evenings if you're social. Volunteer Park (with its water tower viewpoint and Seattle Asian Art Museum) is a peaceful daytime counterpoint to the neighborhood's evening energy.
+        </p>
+        <div class="place-details">
+          <div class="detail-item"><span class="detail-label">Best For</span><span class="detail-value">Nightlife, food, coffee, culture</span></div>
+          <div class="detail-item"><span class="detail-label">Transit</span><span class="detail-value">Capitol Hill Link Light Rail station</span></div>
+        </div>
+        <div class="place-tips">
+          <p class="place-tips-label">Highlights</p>
+          <ul>
+            <li>Volunteer Park water tower — climb for 360 city views (free)</li>
+            <li>Elliott Bay Book Co. — one of the best indie bookstores in the US</li>
+            <li>Twice Sold Tales — quirky used bookstore with resident cats</li>
+            <li>Numerous bars and restaurants on Pike/Pine corridor</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="place-card">
+      <div class="place-card-inner">
+        <div class="place-header">
+          <span class="place-number">S-08</span>
+          <div class="place-title-block">
+            <h3>International District + Pioneer Square</h3>
+            <span class="location-line">South Seattle · Transit accessible</span>
+          </div>
+        </div>
+        <div class="badges">
+          <span class="badge badge-priority">Great Add</span>
+          <span class="badge badge-culture">Culture / Food</span>
+          <span class="badge badge-transit">Transit</span>
+        </div>
+        <p class="place-description">
+          The International District has Seattle's best Asian food concentration — Vietnamese pho, Japanese ramen, dim sum, Korean BBQ, and boba shops all within walking distance. Pioneer Square is directly adjacent and has the city's best historic architecture (red brick Romanesque buildings), the famous Underground Tour (an actually interesting Seattle history experience), and several good bars and galleries. The two neighborhoods together make an excellent full afternoon.
+        </p>
+        <div class="place-details">
+          <div class="detail-item"><span class="detail-label">Best For</span><span class="detail-value">Asian food, history, architecture</span></div>
+          <div class="detail-item"><span class="detail-label">Underground Tour</span><span class="detail-value">~$25, 90 minutes</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- FOOD -->
+<div class="category-divider">
+  <h2><strong>Food & Drink</strong> — the spots worth planning around</h2>
+</div>
+
+<section class="section" id="food">
+  <p class="section-label">Category 09</p>
+  <h2 class="section-title">Food & <em>Nightlife</em></h2>
+
+  <div class="places-grid two-col">
+
+    <div class="place-card">
+      <div class="place-card-inner">
+        <div class="place-header">
+          <span class="place-number">F-01</span>
+          <div class="place-title-block">
+            <h3>Pike Place Chowder</h3>
+            <span class="location-line">Pike Place Market, Downtown</span>
+          </div>
+        </div>
+        <div class="badges">
+          <span class="badge badge-priority">Must Do</span>
+          <span class="badge badge-food">Food</span>
+          <span class="badge badge-transit">Transit</span>
+        </div>
+        <p class="place-description">Multiple-year winner of the best chowder competition. The clam chowder in a sourdough bread bowl is the classic move. Expect a line. Worth it. The smoked salmon chowder is also excellent.</p>
+        <div class="place-details">
+          <div class="detail-item"><span class="detail-label">Order</span><span class="detail-value">Clam chowder sourdough bowl</span></div>
+          <div class="detail-item"><span class="detail-label">Cost</span><span class="detail-value">~$15–20</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="place-card">
+      <div class="place-card-inner">
+        <div class="place-header">
+          <span class="place-number">F-02</span>
+          <div class="place-title-block">
+            <h3>Beecher's Handmade Cheese</h3>
+            <span class="location-line">Pike Place Market, Downtown</span>
+          </div>
+        </div>
+        <div class="badges">
+          <span class="badge badge-priority">Must Do</span>
+          <span class="badge badge-food">Food</span>
+          <span class="badge badge-transit">Transit</span>
+        </div>
+        <p class="place-description">The world's best mac and cheese, made from scratch in front of you. Seriously — they make the cheese in-house and the mac is a cult item. Watch them make cheese through the glass while you wait. Also sells excellent cheese boards.</p>
+        <div class="place-details">
+          <div class="detail-item"><span class="detail-label">Order</span><span class="detail-value">Flagship mac and cheese</span></div>
+          <div class="detail-item"><span class="detail-label">Cost</span><span class="detail-value">~$10–15</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="place-card">
+      <div class="place-card-inner">
+        <div class="place-header">
+          <span class="place-number">F-03</span>
+          <div class="place-title-block">
+            <h3>Mee Sum Pastry</h3>
+            <span class="location-line">Pike Place Market</span>
+          </div>
+        </div>
+        <div class="badges">
+          <span class="badge badge-priority">Must Do</span>
+          <span class="badge badge-food">Food</span>
+          <span class="badge badge-transit">Transit</span>
+        </div>
+        <p class="place-description">Hidden gem inside Pike Place Market — a tiny counter serving Chinese hom bow (bao buns) since 1982. Pork, chicken, or veggie fillings. Dirt cheap and completely delicious. Most tourists walk right by it.</p>
+        <div class="place-details">
+          <div class="detail-item"><span class="detail-label">Order</span><span class="detail-value">Pork hom bow, 2–3 pieces</span></div>
+          <div class="detail-item"><span class="detail-label">Cost</span><span class="detail-value">~$2–3 each</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="place-card">
+      <div class="place-card-inner">
+        <div class="place-header">
+          <span class="place-number">F-04</span>
+          <div class="place-title-block">
+            <h3>Saigon Drip Cafe</h3>
+            <span class="location-line">Chinatown–International District</span>
+          </div>
+        </div>
+        <div class="badges">
+          <span class="badge badge-priority">Great Add</span>
+          <span class="badge badge-food">Coffee</span>
+          <span class="badge badge-transit">Transit</span>
+        </div>
+        <p class="place-description">Vietnamese iced coffee culture meets Seattle specialty coffee. A tiny, visually distinctive space that has gone viral for good reason — the pour-over Vietnamese drip coffee is patient and worth it, and the aesthetic of the café photographs extremely well.</p>
+        <div class="place-details">
+          <div class="detail-item"><span class="detail-label">Order</span><span class="detail-value">Iced Vietnamese drip coffee</span></div>
+          <div class="detail-item"><span class="detail-label">Vibe</span><span class="detail-value">Instagram-worthy interior</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="place-card">
+      <div class="place-card-inner">
+        <div class="place-header">
+          <span class="place-number">F-05</span>
+          <div class="place-title-block">
+            <h3>Mason's Famous Lobster Rolls</h3>
+            <span class="location-line">South Lake Union / Check locations</span>
+          </div>
+        </div>
+        <div class="badges">
+          <span class="badge badge-priority">Great Add</span>
+          <span class="badge badge-food">Food</span>
+          <span class="badge badge-transit">Transit</span>
+        </div>
+        <p class="place-description">New England-style lobster rolls done properly in Seattle. The Maine style (cold, mayo-dressed) and Connecticut style (warm, butter) are both excellent. Simple concept executed perfectly — lobster, bread, done. Pairs well with a waterfront or Lake Union outing.</p>
+        <div class="place-details">
+          <div class="detail-item"><span class="detail-label">Cost</span><span class="detail-value">~$25–32 per roll</span></div>
+          <div class="detail-item"><span class="detail-label">Style</span><span class="detail-value">Maine (cold) or Connecticut (warm)</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="place-card">
+      <div class="place-card-inner">
+        <div class="place-header">
+          <span class="place-number">F-06</span>
+          <div class="place-title-block">
+            <h3>Von's 1000 Spirits</h3>
+            <span class="location-line">Downtown Seattle</span>
+          </div>
+        </div>
+        <div class="badges">
+          <span class="badge badge-priority">Great Add</span>
+          <span class="badge badge-food">Bar</span>
+          <span class="badge badge-transit">Transit</span>
+        </div>
+        <p class="place-description">Seattle's famous spirits bar with over 1,000 bottles behind the bar. The whiskey selection alone covers an entire wall. Good food menu too. This is the spot for a proper cocktail experience rather than a casual beer. Great intern happy hour destination if you get a group together.</p>
+        <div class="place-details">
+          <div class="detail-item"><span class="detail-label">Specialty</span><span class="detail-value">1000+ spirits, whiskey focus</span></div>
+          <div class="detail-item"><span class="detail-label">Vibe</span><span class="detail-value">Upscale bar, good food menu</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="place-card">
+      <div class="place-card-inner">
+        <div class="place-header">
+          <span class="place-number">F-07</span>
+          <div class="place-title-block">
+            <h3>Seattle Coffee Crawl</h3>
+            <span class="location-line">Various neighborhoods</span>
+          </div>
+        </div>
+        <div class="badges">
+          <span class="badge badge-priority">Must Do</span>
+          <span class="badge badge-food">Coffee Culture</span>
+          <span class="badge badge-transit">Transit</span>
+        </div>
+        <p class="place-description">Seattle's coffee scene is the best in the United States — better than Portland, better than New York, better than LA. Beyond Starbucks (which you should also visit at the original Pike Place location), the independent roasters are extraordinary. Victrola (Capitol Hill), Caffe Vita, Lighthouse Coffee, and Analog Coffee are all excellent. The original Starbucks store at Pike Place is worth seeing even just as a cultural moment.</p>
+        <div class="place-details">
+          <div class="detail-item"><span class="detail-label">Must Visit</span><span class="detail-value">Original Starbucks, Victrola, Caffe Vita</span></div>
+          <div class="detail-item"><span class="detail-label">Best Area</span><span class="detail-value">Capitol Hill for indie cafes</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="place-card">
+      <div class="place-card-inner">
+        <div class="place-header">
+          <span class="place-number">F-08</span>
+          <div class="place-title-block">
+            <h3>Agua Verde — Post-Kayak</h3>
+            <span class="location-line">Portage Bay / UW area</span>
+          </div>
+        </div>
+        <div class="badges">
+          <span class="badge badge-priority">Great Add</span>
+          <span class="badge badge-food">Food + Kayak</span>
+          <span class="badge badge-transit">Transit</span>
+        </div>
+        <p class="place-description">Agua Verde is a Mexican restaurant that also rents kayaks — rent kayaks in the afternoon, paddle around Portage Bay and Union Bay, return them, and immediately eat Mexican food on their outdoor patio overlooking the water. The food is good and the vibe after a paddle is legitimately excellent. This is a great Thursday evening activity that combines two things perfectly.</p>
+        <div class="place-details">
+          <div class="detail-item"><span class="detail-label">Kayak Rental</span><span class="detail-value">~$20–30/hour</span></div>
+          <div class="detail-item"><span class="detail-label">Best Time</span><span class="detail-value">Weekday evening</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- BANFF -->
+<div class="category-divider">
+  <h2><strong>Banff</strong> — the one trip worth going international for</h2>
+</div>
+
+<section class="section" id="banff">
+  <p class="section-label">Category 10 — International</p>
+  <h2 class="section-title">Banff &amp; <em>Canadian Rockies</em></h2>
+
+  <div class="mega-card">
+    <div class="mega-card-title">Banff National Park, Alberta</div>
+    <p class="mega-card-sub">~18 hr drive or ~4 hr flight to Calgary · This deserves 4–6 days minimum · Book months ahead</p>
+    <div class="badges" style="margin-bottom: 20px;">
+      <span class="badge badge-priority">Bucket List</span>
+      <span class="badge badge-car">Rental Car Essential</span>
+    </div>
+    <p class="place-description">
+      Banff is what happens when the Canadian Rockies, glaciers, turquoise lakes, wildlife, and a polished mountain town all coexist in one national park. It's the most visually dramatic destination within reasonable reach of Seattle. Moraine Lake has arguably the most famous mountain lake view on Earth. Lake Louise is the one everyone knows. The Icefields Parkway between Banff and Jasper is one of the greatest drives anywhere. If you do one international trip from Seattle this summer, this is the answer — though the reality is Banff takes real planning and real time to do properly.
+    </p>
+    <div class="mega-stops">
+      <div class="mega-stop">
+        <h4>Moraine Lake</h4>
+        <p>The turquoise lake ringed by the Valley of Ten Peaks. Former Canadian $20 bill. Shuttle reservation required in summer — book months ahead at Parks Canada.</p>
+      </div>
+      <div class="mega-stop">
+        <h4>Lake Louise</h4>
+        <p>Glacier-fed turquoise lake with the Fairmont Château on shore. Crowded but legitimately spectacular. Canoe rentals available.</p>
+      </div>
+      <div class="mega-stop">
+        <h4>Icefields Parkway (Hwy 93)</h4>
+        <p>230 km of the most dramatic mountain highway on Earth. Columbia Icefield, Peyto Lake, Bow Lake, Athabasca Falls. Drive it north to south.</p>
+      </div>
+      <div class="mega-stop">
+        <h4>Peyto Lake</h4>
+        <p>Wolf-head-shaped viewpoint from above. One of the most photographed spots on the Icefields Parkway. Short uphill walk from parking.</p>
+      </div>
+      <div class="mega-stop">
+        <h4>Johnston Canyon</h4>
+        <p>Catwalks through a narrow limestone canyon to lower and upper falls. One of the best easy hikes in Banff. Get there early.</p>
+      </div>
+      <div class="mega-stop">
+        <h4>Banff Town</h4>
+        <p>Well-developed mountain town with excellent restaurants, hot springs, gondola, and the beautiful Bow River walk.</p>
+      </div>
+      <div class="mega-stop">
+        <h4>Jasper National Park</h4>
+        <p>North of Banff via Icefields Parkway. Less crowded, more wildlife (bears, elk, caribou common roadside), equally dramatic mountains.</p>
+      </div>
+      <div class="mega-stop">
+        <h4>Sulphur Mountain Gondola</h4>
+        <p>Cable car up from Banff town. Summit boardwalk with 360° views of the surrounding mountain ranges.</p>
+      </div>
+    </div>
+    <div class="place-tips">
+      <p class="place-tips-label">Critical Logistics</p>
+      <ul>
+        <li>Moraine Lake shuttle reservation: book at reservation.pc.gc.ca — opens in spring and fills immediately</li>
+        <li>Parks Canada pass ~$25 CAD/day or annual pass</li>
+        <li>July 4th week is extremely crowded — consider going first week of July instead</li>
+        <li>Book hotels in Banff town or Lake Louise 3–6 months ahead for July</li>
+        <li>Fly into Calgary (YYC) — 1.5 hr drive to Banff. Fly Seattle to Calgary or drive (18 hrs)</li>
+        <li>Wildlife protocol: stay 100m from bears and wolves, 30m from other wildlife</li>
+        <li>Weather can change rapidly — always have a warm layer even in July</li>
+      </ul>
+    </div>
+    <div class="warning">
+      <strong>⚠️ Planning Window</strong>
+      <p>Moraine Lake shuttle passes for July book out within hours of release in spring 2026. If this is on your list, check Parks Canada reservation dates immediately and set a reminder to book the moment they open.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- WEEKEND CLUSTERS -->
+<div class="category-divider">
+  <h2><strong>Weekend Clusters</strong> — pre-built plans for each window</h2>
+</div>
+
+<section class="section" id="weekends">
+  <p class="section-label">Pre-Built Plans</p>
+  <h2 class="section-title">Weekend <em>Clusters</em></h2>
+
+  <div class="weekend-grid">
+
+    <div class="weekend-card">
+      <p class="weekend-num">Weekend 01</p>
+      <h3>Classic Seattle Starter</h3>
+      <p class="weekend-when">First week of internship — May</p>
+      <div class="weekend-days">
+        <div class="weekend-day"><span class="weekend-day-label">THU</span><span class="weekend-day-content">Kerry Park sunset. Grab dinner in Queen Anne.</span></div>
+        <div class="weekend-day"><span class="weekend-day-label">FRI</span><span class="weekend-day-content">Pike Place Market morning → waterfront → Seattle Great Wheel → Beecher's + chowder.</span></div>
+        <div class="weekend-day"><span class="weekend-day-label">SAT</span><span class="weekend-day-content">Rattlesnake Ledge hike → North Bend lunch → Franklin Falls quick stop → Gas Works sunset.</span></div>
+        <div class="weekend-day"><span class="weekend-day-label">SUN</span><span class="weekend-day-content">Fremont Troll + Ballard Farmers Market → Golden Gardens sunset.</span></div>
+      </div>
+    </div>
+
+    <div class="weekend-card">
+      <p class="weekend-num">Weekend 02</p>
+      <h3>Snoqualmie Push</h3>
+      <p class="weekend-when">May–June · First bigger hike weekend</p>
+      <div class="weekend-days">
+        <div class="weekend-day"><span class="weekend-day-label">THU</span><span class="weekend-day-content">Poo Poo Point evening hike — catch the paragliders launching in the meadow.</span></div>
+        <div class="weekend-day"><span class="weekend-day-label">SAT</span><span class="weekend-day-content">Mount Si full day — leave by 7 AM. Long but iconic. North Bend dinner after.</span></div>
+        <div class="weekend-day"><span class="weekend-day-label">SUN</span><span class="weekend-day-content">Twin Falls recovery hike → Snoqualmie Falls viewpoint → Seattle food recovery.</span></div>
+      </div>
+    </div>
+
+    <div class="weekend-card">
+      <p class="weekend-num">Weekend 03</p>
+      <h3>Mount Rainier</h3>
+      <p class="weekend-when">Late June–July · Full National Park day</p>
+      <div class="weekend-days">
+        <div class="weekend-day"><span class="weekend-day-label">THU</span><span class="weekend-day-content">Capitol Hill dinner + bar hop — save energy for the big weekend.</span></div>
+        <div class="weekend-day"><span class="weekend-day-label">SAT</span><span class="weekend-day-content">Leave 6 AM → Paradise area → Skyline Trail → Myrtle Falls → Glacier views → return late.</span></div>
+        <div class="weekend-day"><span class="weekend-day-label">SUN</span><span class="weekend-day-content">Sunrise area (if energy allows) or full Seattle recovery day with light neighborhood walk.</span></div>
+      </div>
+    </div>
+
+    <div class="weekend-card">
+      <p class="weekend-num">Weekend 04</p>
+      <h3>Leavenworth + Colchuck</h3>
+      <p class="weekend-when">Late June–July · Overnight recommended</p>
+      <div class="weekend-days">
+        <div class="weekend-day"><span class="weekend-day-label">FRI PM</span><span class="weekend-day-content">Drive to Leavenworth. Check in. Dinner at München Haus. Walk downtown at dusk.</span></div>
+        <div class="weekend-day"><span class="weekend-day-label">SAT</span><span class="weekend-day-content">Colchuck Lake full day — leave at dawn. Turquoise alpine lake. Return to town by 4 PM.</span></div>
+        <div class="weekend-day"><span class="weekend-day-label">SUN</span><span class="weekend-day-content">River tubing on Wenatchee → Icicle Gorge easy walk → drive home via US-2.</span></div>
+      </div>
+    </div>
+
+    <div class="weekend-card">
+      <p class="weekend-num">Weekend 05</p>
+      <h3>Olympic Peninsula Loop</h3>
+      <p class="weekend-when">July · 3-day overnight trip</p>
+      <div class="weekend-days">
+        <div class="weekend-day"><span class="weekend-day-label">FRI PM</span><span class="weekend-day-content">Take Edmonds–Kingston ferry. Drive to Port Angeles. Overnight.</span></div>
+        <div class="weekend-day"><span class="weekend-day-label">SAT</span><span class="weekend-day-content">Hurricane Ridge → Lake Crescent → Sol Duc Falls → Hoh Rain Forest. Overnight near Forks.</span></div>
+        <div class="weekend-day"><span class="weekend-day-label">SUN</span><span class="weekend-day-content">Rialto Beach or Ruby Beach morning → drive home via Olympia.</span></div>
+      </div>
+    </div>
+
+    <div class="weekend-card">
+      <p class="weekend-num">Weekend 06</p>
+      <h3>Adrenaline Weekend</h3>
+      <p class="weekend-when">July · Big bucket list items</p>
+      <div class="weekend-days">
+        <div class="weekend-day"><span class="weekend-day-label">SAT</span><span class="weekend-day-content">Skydive Snohomish — morning jump slot. Spend afternoon recovering at Alki Beach.</span></div>
+        <div class="weekend-day"><span class="weekend-day-label">SUN</span><span class="weekend-day-content">Poo Poo Point paragliding (or watch) + Smith Tower observatory cocktails at sunset.</span></div>
+      </div>
+    </div>
+
+    <div class="weekend-card">
+      <p class="weekend-num">Weekend 07</p>
+      <h3>Artist Point + Bellingham</h3>
+      <p class="weekend-when">Mid-late July (road opens ~mid-July)</p>
+      <div class="weekend-days">
+        <div class="weekend-day"><span class="weekend-day-label">SAT</span><span class="weekend-day-content">Drive US-2 to Bellingham → Picture Lake → Artist Point → Heather Meadows walk.</span></div>
+        <div class="weekend-day"><span class="weekend-day-label">SUN</span><span class="weekend-day-content">Chuckanut Drive scenic detour → Bellingham waterfront food → back to Seattle.</span></div>
+      </div>
+    </div>
+
+    <div class="weekend-card">
+      <p class="weekend-num">Weekend 08</p>
+      <h3>Oregon Waterfalls Road Trip</h3>
+      <p class="weekend-when">Any summer weekend</p>
+      <div class="weekend-days">
+        <div class="weekend-day"><span class="weekend-day-label">SAT</span><span class="weekend-day-content">Drive I-5 south → Latourell Falls → Crown Point → Multnomah Falls (arrive early for parking) → Portland dinner.</span></div>
+        <div class="weekend-day"><span class="weekend-day-label">SUN</span><span class="weekend-day-content">Wahkeena Loop if skipped Saturday → Devil's Punchbowl → Oregon Coast drive → head home.</span></div>
+      </div>
+    </div>
+
+    <div class="weekend-card">
+      <p class="weekend-num">Weekend 09</p>
+      <h3>Water Activities Weekend</h3>
+      <p class="weekend-when">July · Peak water weather</p>
+      <div class="weekend-days">
+        <div class="weekend-day"><span class="weekend-day-label">THU</span><span class="weekend-day-content">Agua Verde kayak → Mexican dinner post-paddle on the patio.</span></div>
+        <div class="weekend-day"><span class="weekend-day-label">FRI</span><span class="weekend-day-content">Alki Beach paddleboard rentals → sunset dinner on beach strip.</span></div>
+        <div class="weekend-day"><span class="weekend-day-label">SAT</span><span class="weekend-day-content">Lake Union SUP at golden hour → Gas Works Park → Fremont dinner.</span></div>
+        <div class="weekend-day"><span class="weekend-day-label">SUN</span><span class="weekend-day-content">Green Lake loop + swim → neighborhood brunch.</span></div>
+      </div>
+    </div>
+
+    <div class="weekend-card">
+      <p class="weekend-num">Weekend 10</p>
+      <h3>Final Weekend Best-Of</h3>
+      <p class="weekend-when">Late July — end of internship</p>
+      <div class="weekend-days">
+        <div class="weekend-day"><span class="weekend-day-label">FRI</span><span class="weekend-day-content">Capitol Hill farewell dinner with intern group at the best place you've found all summer.</span></div>
+        <div class="weekend-day"><span class="weekend-day-label">SAT</span><span class="weekend-day-content">Revisit your single favorite hike or place from the entire summer.</span></div>
+        <div class="weekend-day"><span class="weekend-day-label">SUN</span><span class="weekend-day-content">Kerry Park one final time at golden hour. The city will look different after 83 days.</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- MONTHLY PLAN -->
+<div class="category-divider">
+  <h2><strong>Month by Month</strong> — what opens when and what to prioritize</h2>
+</div>
+
+<section class="section" id="monthly">
+  <p class="section-label">Season Planning</p>
+  <h2 class="section-title">Monthly <em>Strategy</em></h2>
+
+  <div class="month-grid">
+
+    <div class="month-card">
+      <div class="month-name">MAY</div>
+      <p class="month-theme">"Get settled, explore the city, start low-elevation hikes"</p>
+      <ul class="month-picks">
+        <li>Kerry Park sunset — first week</li>
+        <li>Pike Place + waterfront + chowder</li>
+        <li>Rattlesnake Ledge (great in May)</li>
+        <li>Franklin Falls + Twin Falls</li>
+        <li>Snoqualmie Falls (high water in May)</li>
+        <li>Capitol Hill neighborhood exploration</li>
+        <li>Lake Union kayak (evenings warming up)</li>
+        <li>Poo Poo Point for paraglider watching</li>
+        <li>Fremont + Ballard weekend walk</li>
+        <li>Gas Works Park golden hour</li>
+        <li>Get America the Beautiful Pass early</li>
+        <li>White water rafting (Wenatchee — peak flow)</li>
+      </ul>
+    </div>
+
+    <div class="month-card">
+      <div class="month-name">JUN</div>
+      <p class="month-theme">"Bigger hikes, first national park trip, more outdoor time"</p>
+      <ul class="month-picks">
+        <li>Mount Si — first major hike</li>
+        <li>Mailbox Peak</li>
+        <li>Goat Lake</li>
+        <li>Mount Rainier Paradise (wildflowers peak)</li>
+        <li>Lake Crescent + Storm King (Olympic)</li>
+        <li>Hoh Rain Forest + Olympic coast</li>
+        <li>Colchuck Lake (late June when snow melts)</li>
+        <li>Alki Beach paddleboard season opens fully</li>
+        <li>Green Lake swimming begins</li>
+        <li>Multnomah Falls Oregon road trip</li>
+        <li>Leavenworth overnight weekend</li>
+        <li>Sol Duc Falls</li>
+      </ul>
+    </div>
+
+    <div class="month-card">
+      <div class="month-name">JUL</div>
+      <p class="month-theme">"Peak summer — alpine opens, biggest bucket list items"</p>
+      <ul class="month-picks">
+        <li>Artist Point + Picture Lake (road opens mid-July)</li>
+        <li>Sunrise at Rainier (opens mid-July)</li>
+        <li>Skydive Snohomish — book early</li>
+        <li>Leavenworth river tubing (warmer water)</li>
+        <li>Cape Flattery + Shi Shi Beach</li>
+        <li>Rialto Beach + Ruby Beach</li>
+        <li>Dirty Harry's Balcony</li>
+        <li>Heybrook Lookout Thursday PM</li>
+        <li>Seattle food and nightlife deepdive</li>
+        <li>International District food crawl</li>
+        <li>Smith Tower cocktails at sunset</li>
+        <li>Final Kerry Park sunset visit</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- PHOTO GUIDE -->
+<div class="category-divider">
+  <h2><strong>Photo Guide</strong> — the shots worth planning your entire day around</h2>
+</div>
+
+<section class="section" id="photos">
+  <p class="section-label">Social Media</p>
+  <h2 class="section-title">The <em>Shot List</em></h2>
+
+  <div class="photo-grid">
+
+    <div class="photo-item">
+      <span class="photo-emoji">🏔️</span>
+      <h4>Kerry Park Skyline</h4>
+      <p>Space Needle + downtown + Rainier. 1 hour before sunset. Use portrait mode for foreground separation. Face northwest.</p>
+    </div>
+
+    <div class="photo-item">
+      <span class="photo-emoji">💎</span>
+      <h4>Colchuck Lake Turquoise</h4>
+      <p>Dragontail Peak reflection. Early morning before wind ripples the water. Shoot from the large boulders on the north shore.</p>
+    </div>
+
+    <div class="photo-item">
+      <span class="photo-emoji">🌺</span>
+      <h4>Rainier Wildflower Meadows</h4>
+      <p>Low angle through wildflowers with Rainier in background. Late July peak bloom. Paradise south-facing slopes.</p>
+    </div>
+
+    <div class="photo-item">
+      <span class="photo-emoji">🌊</span>
+      <h4>Multnomah Falls Benson Bridge</h4>
+      <p>Center of bridge, face the falls. Wide angle if possible. Early morning for no crowd. Falls frame the entire shot.</p>
+    </div>
+
+    <div class="photo-item">
+      <span class="photo-emoji">🏔️</span>
+      <h4>Artist Point / Picture Lake</h4>
+      <p>Mount Shuksan reflected in Picture Lake. Morning, still air, sunrise light. One of the most iconic shots in Washington.</p>
+    </div>
+
+    <div class="photo-item">
+      <span class="photo-emoji">🛶</span>
+      <h4>Lake Union Golden Hour</h4>
+      <p>From the water on a SUP or kayak facing downtown. ~8:45 PM in June. Downtown reflects across the lake.</p>
+    </div>
+
+    <div class="photo-item">
+      <span class="photo-emoji">🌲</span>
+      <h4>Hoh Hall of Mosses</h4>
+      <p>Looking up through the moss-draped maple arch. Overcast light is better than sunny. Green channel maxed out.</p>
+    </div>
+
+    <div class="photo-item">
+      <span class="photo-emoji">🏖️</span>
+      <h4>Rialto Beach Sunset</h4>
+      <p>Sea stacks silhouetted against orange sky. Face west. Late July sunset ~9 PM. The Hole-in-the-Wall arch if tide allows.</p>
+    </div>
+
+    <div class="photo-item">
+      <span class="photo-emoji">🌊</span>
+      <h4>Ruby Beach Sea Stacks</h4>
+      <p>Low tide exposes the most rocks. Abbey Island in background. Shoot from tide pool level for perspective.</p>
+    </div>
+
+    <div class="photo-item">
+      <span class="photo-emoji">🏔️</span>
+      <h4>Moraine Lake (Banff)</h4>
+      <p>Rockpile viewpoint above the lake. Valley of Ten Peaks in background. 6 AM before the shuttle crowds arrive. Best light in North America.</p>
+    </div>
+
+    <div class="photo-item">
+      <span class="photo-emoji">🌊</span>
+      <h4>Devil's Punchbowl High Tide</h4>
+      <p>Wave surge into the collapsed cave bowl. Use burst mode for the moment of surge. Dramatic regardless of light.</p>
+    </div>
+
+    <div class="photo-item">
+      <span class="photo-emoji">⛵</span>
+      <h4>Gas Works Kite Festival</h4>
+      <p>Kites + rusting industrial structure + Seattle skyline. Wide shot from the south hill above the park.</p>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- PRACTICAL -->
+<div class="category-divider">
+  <h2><strong>Practical Checklist</strong> — logistics, gear, and things to not forget</h2>
+</div>
+
+<section class="section" id="practical">
+  <p class="section-label">Before You Go</p>
+  <h2 class="section-title"><em>Practical</em> Checklist</h2>
+
+  <div class="practical-grid">
+
+    <div class="practical-card">
+      <h3>Buy Immediately — Week 1</h3>
+      <ul class="practical-list">
+        <li>America the Beautiful Pass ($80 — covers all NPS sites)</li>
+        <li>Discover Pass for WA State Parks (optional but useful)</li>
+        <li>Book Skydive Snohomish slot for July weekend</li>
+        <li>Check Moraine Lake shuttle reservation opening dates</li>
+        <li>Download AllTrails app (free version is fine)</li>
+        <li>Download WTA app for Washington trail conditions</li>
+        <li>Download Windy app for mountain weather</li>
+      </ul>
+    </div>
+
+    <div class="practical-card">
+      <h3>Hiking Gear Checklist</h3>
+      <ul class="practical-list">
+        <li>Trail runners or waterproof hiking boots</li>
+        <li>Trekking poles (especially for Mount Si, Mailbox)</li>
+        <li>2–3L water capacity (hydration pack or bottles)</li>
+        <li>Rain jacket (always, even on "sunny" days)</li>
+        <li>Extra warm layer (above 4,000 ft always)</li>
+        <li>Sunscreen + lip balm with SPF</li>
+        <li>Headlamp with fresh batteries</li>
+        <li>Snacks and a real lunch for any hike over 5 miles</li>
+        <li>First aid kit (basic)</li>
+        <li>Offline maps downloaded (AllTrails or Gaia GPS)</li>
+      </ul>
+    </div>
+
+    <div class="practical-card">
+      <h3>Water Activity Gear</h3>
+      <ul class="practical-list">
+        <li>Quick-dry athletic clothes (avoid cotton)</li>
+        <li>Waterproof phone pouch or dry bag</li>
+        <li>Sunglasses with retention strap</li>
+        <li>Hat with brim</li>
+        <li>Sunscreen (reapply on water — reflection burns faster)</li>
+        <li>Sandals or water shoes for put-in/out</li>
+        <li>Change of clothes for after</li>
+      </ul>
+    </div>
+
+    <div class="practical-card">
+      <h3>Before Every Hike</h3>
+      <ul class="practical-list">
+        <li>Check WTA trip reports from the past 2 weeks</li>
+        <li>Check weather forecast (especially upper elevation)</li>
+        <li>Tell someone where you're going and when you'll be back</li>
+        <li>Download offline trail map the night before</li>
+        <li>Check parking logistics — many lots fill by 8–9 AM weekends</li>
+        <li>Verify pass requirements for the specific trailhead</li>
+        <li>Fill water bottles the night before</li>
+      </ul>
+    </div>
+
+    <div class="practical-card">
+      <h3>Car Rental Strategy</h3>
+      <ul class="practical-list">
+        <li>Turo often cheaper for Thursday–Sunday rentals</li>
+        <li>Book weekends 1–2 weeks ahead during summer</li>
+        <li>Don't need 4WD for most trails in summer (except early season)</li>
+        <li>Gas near trailheads is more expensive — fill up in cities</li>
+        <li>Driving distances underestimate time on mountain roads</li>
+        <li>Canadian trips need insurance confirmation — check with Turo/rental</li>
+      </ul>
+    </div>
+
+    <div class="practical-card">
+      <h3>Permits & Reservations to Book Ahead</h3>
+      <ul class="practical-list">
+        <li>Skydive Snohomish — 2–3 weeks ahead for July</li>
+        <li>Multnomah Falls timed entry (May 26–Sep 4) — recreation.gov</li>
+        <li>Moraine Lake shuttle (Banff) — books months ahead</li>
+        <li>Rainier Paradise/Sunrise lodging if staying overnight</li>
+        <li>Olympic Peninsula lodging (Lake Crescent Lodge, Kalaloch) — months ahead</li>
+        <li>Makah Recreation Permit for Cape Flattery ($10)</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+  <p>"The goal isn't to do every item. It's to do the Must Dos, build a real story from each category — mountain, water, city, food, coast, adrenaline — and leave Seattle having actually lived there."</p>
+  <p class="small">Microsoft SDE Intern · Seattle, WA · May 10 – July 31, 2026 · 83 days · make them count</p>
+</footer>
+
+</body>
+</html>
