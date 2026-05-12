@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Seattle Summer Adventure Planner</title>
+    <link rel="preconnect" href="https://upload.wikimedia.org" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <nav class="topbar" aria-label="Primary">
+        <a class="brand" href="#">Seattle Summer</a>
+        <div class="nav-actions">
+          <a href="#planner">Planner</a>
+          <a href="#places">Places</a>
+          <a href="#weekends">Weekends</a>
+        </div>
+      </nav>
+
+      <section class="hero-copy">
+        <p class="eyebrow">May 10 - July 31 - Microsoft internship base</p>
+        <h1>PNW adventure map for your Seattle summer.</h1>
+        <p>
+          Filter hikes, water days, city nights, Oregon trips, Olympic escapes,
+          Leavenworth, Banff, and big-adrenaline ideas by time, car needs,
+          budget, difficulty, and photo payoff.
+        </p>
+        <div class="hero-stats" aria-label="Trip stats">
+          <span><strong>Mon-Wed</strong> Office 9-5</span>
+          <span><strong>Thu-Sun</strong> Explore window</span>
+          <span><strong>Moderate</strong> Budget mode</span>
+        </div>
+      </section>
+    </header>
+
+    <main>
+      <section class="planner-band" id="planner">
+        <div class="section-head">
+          <p class="eyebrow">Decision dashboard</p>
+          <h2>Find the right move for the time you have</h2>
+        </div>
+
+        <div class="controls" aria-label="Planner filters">
+          <label class="search-wrap">
+            <span>Search</span>
+            <input id="searchInput" type="search" placeholder="rainforest, waterfall, sunset, Banff..." />
+          </label>
+
+          <label>
+            <span>Time</span>
+            <select id="timeFilter">
+              <option value="all">Any window</option>
+              <option value="after-work">After work</option>
+              <option value="half-day">Half day</option>
+              <option value="full-day">Full day</option>
+              <option value="weekend">Weekend</option>
+              <option value="mega-trip">Mega trip</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Category</span>
+            <select id="categoryFilter">
+              <option value="all">All categories</option>
+              <option value="hike">Hikes</option>
+              <option value="water">Water</option>
+              <option value="adventure">Adventure</option>
+              <option value="city">City</option>
+              <option value="food">Food</option>
+              <option value="culture">Culture</option>
+              <option value="roadtrip">Road trips</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Transport</span>
+            <select id="transportFilter">
+              <option value="all">Any transport</option>
+              <option value="transit">Transit-friendly</option>
+              <option value="car">Car recommended</option>
+              <option value="ferry">Ferry involved</option>
+              <option value="flight">Flight</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Difficulty</span>
+            <select id="difficultyFilter">
+              <option value="all">Any difficulty</option>
+              <option value="easy">Easy</option>
+              <option value="moderate">Moderate</option>
+              <option value="hard">Hard</option>
+              <option value="extreme">Extreme</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Budget</span>
+            <select id="budgetFilter">
+              <option value="all">Any budget</option>
+              <option value="$">$</option>
+              <option value="$$">$$</option>
+              <option value="$$$">$$$</option>
+              <option value="$$$$">$$$$</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="status-row">
+          <p id="resultCount">Loading places...</p>
+          <div class="view-tools">
+            <button class="tool active" data-sort="fit" type="button">Best fit</button>
+            <button class="tool" data-sort="photo" type="button">Photo payoff</button>
+            <button class="tool" data-sort="near" type="button">Closest</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="places-band" id="places">
+        <div class="place-grid" id="placeGrid"></div>
+      </section>
+
+      <section class="weekend-band" id="weekends">
+        <div class="section-head">
+          <p class="eyebrow">Weekend clusters</p>
+          <h2>Grouped routes that actually make sense</h2>
+        </div>
+        <div class="weekend-grid" id="weekendGrid"></div>
+      </section>
+
+      <section class="notes-band">
+        <div class="notes-layout">
+          <article>
+            <p class="eyebrow">Field notes</p>
+            <h2>Summer rules that save weekends</h2>
+          </article>
+          <div class="note-list">
+            <p><strong>Start early for alpine hikes.</strong> Colchuck, Rainier, Artist Point, Lake 22, and Mount Si are all better before the parking drama starts.</p>
+            <p><strong>Rent cars for mountains, coast, and Oregon.</strong> Transit works beautifully for Pike Place, Capitol Hill, Seattle Center, Lake Union, Alki, museums, and food nights.</p>
+            <p><strong>Book splurges first.</strong> Skydiving, Banff lodging, Leavenworth weekends, and Columbia Gorge permits can punish last-minute planning.</p>
+            <p><strong>Check road status before committing.</strong> North Cascades/SR 20 and high-elevation trailheads can change fast, especially early summer.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="detailDialog">
+      <button class="close" id="closeDialog" type="button" aria-label="Close">x</button>
+      <div id="dialogContent"></div>
+    </dialog>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
